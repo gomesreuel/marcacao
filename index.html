@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marcação</title>
-<meta name="claude:search" content="Aplicativo para criar cenas curtas de teatro na sala de aula do Ensino Médio. Sorteia quem, onde, o quê, conflito, linguagem cênica e um desafio de encenação, com fichas por ano; marca atores, objetos e luzes numa planta do palco, quadro a quadro, com dicas de marcação e a cena animada. Tem roteiro em quadros com personagens, deixas e duração, modo aula com cronômetro, grupos, rubrica de avaliação e sequência de aulas, glossário de teatro e um documento do grupo para baixar em Word com a planta de cada quadro. Parecido com um caderno de direção ou um gerador de improviso.">
+<meta name="claude:search" content="Aplicativo para criar cenas curtas de teatro na sala de aula do Ensino Médio. Sorteia quem, onde, o quê, conflito, linguagem cênica e um desafio de encenação, com fichas por ano; marca atores, objetos e luzes numa planta do palco, quadro a quadro, com dicas de marcação e a cena animada. Tem roteiro em quadros com personagens, deixas e duração, modo aula com cronômetro, grupos, rubrica de avaliação e sequência de aulas, glossário de teatro, navegação por barra inferior no celular e um documento do grupo para baixar em Word com a planta de cada quadro. Parecido com um caderno de direção ou um gerador de improviso.">
 <meta name="theme-color" content="#6e1230">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,17 +39,36 @@ header{background:var(--vel);color:#fff}
 .marca svg{width:52px;height:52px;flex:none}
 .marca h1{font-size:clamp(38px,6vw,52px)}
 .topo p{margin:0;max-width:52ch;color:#f6dfe6;font-size:15px}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;color:#f6dfe6;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
-nav a:hover:not([aria-current]){background:var(--vel2)}
+/* abas: no alto e presas ao rolar no computador e no tablet; barra inferior no celular em pé */
+#abas{position:sticky;top:0;z-index:30;background:var(--vel)}
+.abas-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#abas a,#maisBtn{flex:none;display:flex;align-items:center;gap:8px;color:#f6dfe6;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;min-height:48px;background:none;border:0}
+#abas a[aria-current=page]{background:var(--bg);color:var(--ink)}
+#abas a:hover:not([aria-current]),#maisBtn:hover{background:var(--vel2)}
+#abas .ic,#maisBtn{display:none}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lbl-curto{display:none}
+#maisMenu{position:fixed;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px;display:grid;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#maisMenu a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+#maisMenu a[aria-current=page]{background:var(--bg)}
+@media (max-width:760px) and (min-height:521px){
+ #abas{position:fixed;left:0;right:0;bottom:0;top:auto;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+ .abas-in{padding:0;gap:0;overflow:visible}
+ #abas a,#maisBtn{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;font-size:12px;padding:8px 2px 6px;border-radius:0;min-height:60px;text-align:center;line-height:1.1;cursor:pointer}
+ #abas .ic,#maisBtn{display:flex}
+ #abas a[aria-current=page],#maisBtn[aria-current=page]{background:var(--vel2);color:#fff;box-shadow:inset 0 3px 0 var(--am)}
+ #abas a.extra{display:none}
+ .lbl-longo{display:none}.lbl-curto{display:inline}
+ .fixa.linha{flex-wrap:nowrap;gap:8px}.fixa .btn{flex:1 1 0;padding-inline:8px}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
 #instalar{margin-left:auto;background:#fff;color:var(--vel);border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:700}
 .dica-ios{background:var(--vel2);color:#fff;font-size:15px;padding:8px max(16px,4vw)}
 header{padding-top:env(safe-area-inset-top,0px)}
 /* celular deitado: cabeçalho enxuto para sobrar tela para o palco */
 @media (orientation:landscape) and (max-height:520px){
  .topo{padding-block:6px 2px}.topo p{display:none}.marca svg{width:34px;height:34px}.marca h1{font-size:30px}
- nav a{padding:8px 12px;min-height:40px}
+ #abas a{padding:8px 12px;min-height:40px}
  main section{padding-block:14px}.sec-h p{display:none}.sec-h h2{font-size:30px}
 }
 </style>
@@ -63,16 +82,18 @@ header{padding-top:env(safe-area-inset-top,0px)}
     <button id="instalar" type="button" hidden>Instalar o app</button>
   </div>
   <div class="dica-ios" id="dicaIos" hidden>Para instalar no iPhone ou iPad: toque em Compartilhar e depois em «Adicionar à Tela de Início».</div>
-  <nav class="wrap" aria-label="Seções">
-    <a href="#sortear">Ponto de partida</a>
-    <a href="#palco">Palco</a>
-    <a href="#roteiro">Roteiro</a>
-    <a href="#documento">Documento</a>
-    <a href="#aula">Modo aula</a>
-    <a href="#cenas">Minhas cenas</a>
-    <a href="#fundamentos">Fundamentos</a>
-  </nav>
 </header>
+<nav id="abas" aria-label="Seções"><div class="wrap abas-in">
+    <a href="#sortear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg><span class="lbl-longo">Ponto de partida</span><span class="lbl-curto">Partida</span></a>
+    <a href="#palco"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3c-2 0-3 2-3 5v8"/><path d="M3 4v3c2 0 3 2 3 5v8"/><path d="M3 20h18"/><path d="M10 14l4 0M12 12v4"/></svg><span class="lbl-longo">Palco</span><span class="lbl-curto">Palco</span></a>
+    <a href="#roteiro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="lbl-longo">Roteiro</span><span class="lbl-curto">Roteiro</span></a>
+    <a href="#documento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h8M9 17h6"/></svg><span class="lbl-longo">Documento</span><span class="lbl-curto">Documento</span></a>
+    <a href="#aula" class="extra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="lbl-longo">Modo aula</span><span class="lbl-curto">Aula</span></a>
+    <a href="#cenas" class="extra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl-longo">Minhas cenas</span><span class="lbl-curto">Cenas</span></a>
+    <a href="#fundamentos" class="extra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><span class="lbl-longo">Fundamentos</span><span class="lbl-curto">Fundamentos</span></a>
+    <button id="maisBtn" type="button" aria-expanded="false" aria-controls="maisMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mais</span></button>
+</div></nav>
+<div id="maisMenu" hidden><a href="#aula"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Modo aula</a><a href="#cenas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Minhas cenas</a><a href="#fundamentos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Fundamentos</a></div>
 
 <style>
 main section{padding-block:clamp(22px,3vw,40px)}
@@ -94,6 +115,19 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:4px 12px;font-size:15px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--vel);border-color:var(--vel);color:#fff}
+:root{--navh:0px}
+section h2:focus{outline:none}
+section{scroll-margin-top:var(--navh)}
+.fixa{position:sticky;top:var(--navh);z-index:6;background:var(--bg);padding-block:8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.12)}
+.proximo{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:14px 18px}
+.proximo p{margin:0;font-weight:700}
+.como{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;margin-bottom:16px;font-size:15px}
+.como a{color:var(--ink);font-weight:700;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.como span.seta{color:var(--mute)}
+.como button{margin-left:auto;width:40px;height:40px;border-radius:10px;border:0;background:transparent;font-size:22px;line-height:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:#1d1416;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
+#toast button{background:transparent;border:0;color:#ffd23f;font-weight:700;min-height:40px;padding:0 10px}
+@media (max-width:760px) and (min-height:521px){#toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 </style>
 <main>
 
@@ -115,12 +149,17 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 .resumo h3{font-size:34px;color:var(--am)}
 .resumo p{margin:0;font-size:18px;max-width:75ch}
 .resumo .mini{color:#c9b5b9}
+.resumo:fullscreen{align-content:center;padding:6vw;border-radius:0}
+.resumo:fullscreen h3{font-size:clamp(36px,5vw,80px)}
+.resumo:fullscreen #frase{font-size:clamp(28px,4.4vw,72px);line-height:1.25;max-width:none}
+.resumo:fullscreen .mini{font-size:clamp(18px,2vw,30px)}
 </style>
 <section id="sortear" class="wrap">
   <div class="sec-h">
     <h2>Ponto de partida</h2>
     <p>As fichas armam a cena: Quem, Onde e O quê (a tríade dos jogos teatrais), um conflito, uma circunstância, a linguagem da encenação e um desafio. O ano escolhe quantas fichas entram. Trave as que quiser manter e sorteie de novo as outras.</p>
   </div>
+  <div class="como" id="como"><b>Como funciona:</b> <span>Sorteie as fichas</span><span class="seta" aria-hidden="true">→</span><a href="#palco">Marque no palco</a><span class="seta" aria-hidden="true">→</span><a href="#roteiro">Escreva o roteiro</a><span class="seta" aria-hidden="true">→</span><a href="#documento">Gere o documento</a><button id="comoX" type="button" aria-label="Fechar o guia">×</button></div>
   <div class="ctrl">
     <label class="f">Ano
       <select id="ano"><option value="1">1º ano: Quem, Onde, O quê</option><option value="2">2º ano: + conflito e «e se»</option><option value="3">3º ano: todas as fichas</option></select></label>
@@ -129,18 +168,19 @@ h3.sub{font-size:30px;margin:30px 0 10px}
     <label class="f">Pessoas no grupo
       <select id="npes"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
   </div>
-  <div class="linha" style="margin-bottom:18px">
-    <button class="btn pri" id="sortTudo" type="button">Sortear as soltas</button>
-    <button class="btn" id="desfaz" type="button" disabled>Voltar ao sorteio anterior</button>
-    <button class="btn" id="paraPalco" type="button">Levar para o palco</button>
+  <div class="linha fixa" style="margin-bottom:14px">
+    <button class="btn pri" id="sortTudo" type="button"><span class="lbl-longo">Sortear as soltas</span><span class="lbl-curto">Sortear</span></button>
+    <button class="btn" id="desfaz" type="button" disabled><span class="lbl-longo">Desfazer sorteio</span><span class="lbl-curto">Desfazer</span></button>
+    <button class="btn" id="paraPalco" type="button"><span class="lbl-longo">Levar para o palco</span><span class="lbl-curto">Ao palco</span></button>
   </div>
   <p class="exemplo" id="exMarca">Exemplo pronto para explorar: a cena da cantina já está no palco. Sorteie as fichas ou leve uma nova cena para o palco.</p>
   <div class="cartas" id="cartas"></div>
   <div class="resumo" aria-live="polite">
-    <h3>A cena em uma frase</h3>
+    <div class="linha" style="justify-content:space-between"><h3>A cena em uma frase</h3><button class="btn peq" id="projFrase" type="button" style="background:transparent;color:#fff;border-color:#8a7462">Projetar</button></div>
     <p id="frase"></p>
     <p class="mini" id="lingDica"></p>
   </div>
+  <div class="proximo"><p>Gostou da combinação? Leve para o palco e desenhe a marcação.</p><button class="btn pri" type="button" id="paraPalco2">Levar para o palco</button></div>
 </section>
 
 <!-- ============ PALCO ============ -->
@@ -151,7 +191,7 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 @media (min-width:901px) and (max-height:820px){.palco-grade>div:first-child{position:sticky;top:8px;align-self:start}}
 .planta{background:var(--chao);border-radius:16px;padding:10px}
 .planta:fullscreen{display:grid;align-content:center;padding:2vw;border-radius:0}
-.planta svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
+.planta svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:8px}
 .planta:fullscreen svg{max-height:86vh}
 .legenda-palco{color:#fff;background:#3b2a2e;margin:8px 4px 2px;padding:10px 14px;border-radius:10px;font-size:16px}
 .planta:fullscreen .legenda-palco{font-size:24px}
@@ -171,11 +211,21 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 .dicas li{padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line);font-size:15px}
 .dicas li.alerta{border-color:var(--la)}
 .dicas li.ok{border-color:var(--ve)}
+.planta{scroll-margin-top:calc(var(--navh) + 8px)}
+.selbar{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px;display:grid;gap:10px;margin-top:10px}
+.selbar .topo-sel{display:flex;gap:10px;align-items:end}
+.selbar .topo-sel label{flex:1}
+.barra-q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
+.barra-q .quadros{padding:4px 2px}
+.ferr{margin-top:6px}
+.ferr .sep{flex:1 1 0}
+.kb{display:none}
+@media (hover:hover) and (pointer:fine){.kb{display:inline}}
 </style>
 <section id="palco" class="wrap" hidden>
   <div class="sec-h">
     <h2 id="palcoTitulo">Palco</h2>
-    <p>Arraste atores, objetos e focos de luz na planta. Cada quadro é uma imagem da cena; as linhas tracejadas mostram o deslocamento desde o quadro anterior. As dicas abaixo da planta leem a marcação como a plateia veria. «Passar a cena» anima tudo do começo ao fim.</p>
+    <p>Arraste atores, objetos e luzes na planta. Cada quadro é uma imagem da cena, e as linhas tracejadas mostram o caminho desde o anterior.</p>
   </div>
   <div class="palco-grade">
     <div>
@@ -183,18 +233,22 @@ h3.sub{font-size:30px;margin:30px 0 10px}
         <svg id="svg" viewBox="0 0 1000 680" role="img" tabindex="0" aria-label="Planta baixa do palco com a marcação do quadro atual. Com um elemento escolhido, as setas do teclado o movem."></svg>
         <div class="legenda-palco" id="legPalco" hidden></div>
       </div>
-      <p class="mini">Direita e esquerda são as do ator, de frente para a plateia. Toque num elemento para editar; toque no vazio para soltar. Com um elemento escolhido, as setas do teclado o movem.</p>
-      <div class="quadros" id="quadros" role="toolbar" aria-label="Quadros da cena"></div>
-      <div class="linha">
+      <div id="sel" class="selbar" hidden></div>
+      <div class="barra-q">
         <button class="btn peq" id="qAnt" type="button" aria-label="Quadro anterior">◀</button>
+        <div class="quadros" id="quadros" role="toolbar" aria-label="Quadros da cena"></div>
         <button class="btn peq" id="qProx" type="button" aria-label="Próximo quadro">▶</button>
-        <button class="btn peq" id="qNovo" type="button">+ Quadro (copia este)</button>
+      </div>
+      <div class="linha ferr">
+        <button class="btn peq" id="qNovo" type="button" title="Cria um quadro copiando a marcação deste">+ Quadro</button>
         <button class="btn peq" id="qDel" type="button">Apagar quadro</button>
-        <button class="btn peq" id="desf" type="button">Desfazer</button>
-        <button class="btn peq" id="refz" type="button">Refazer</button>
+        <button class="btn peq" id="desf" type="button" title="Desfazer (Ctrl+Z)">↶ Desfazer</button>
+        <button class="btn peq" id="refz" type="button" title="Refazer (Ctrl+Shift+Z)">↷ Refazer</button>
+        <span class="sep"></span>
         <button class="btn peq" id="cheia" type="button">Tela cheia</button>
         <button class="btn peq pri" id="qPlay" type="button">Passar a cena</button>
       </div>
+      <p class="mini">Direita e esquerda são as do ator, de frente para a plateia. Toque num elemento para editar e arraste para mover; toque no vazio do palco para soltar. <span class="kb">No teclado: setas movem, [ e ] giram, Delete leva para a coxia, Esc solta, Ctrl+Z desfaz.</span></p>
       <h3 class="sub" style="font-size:26px;margin-top:22px">Leitura da marcação</h3>
       <ul class="dicas" id="dicas" aria-live="polite"></ul>
     </div>
@@ -222,9 +276,9 @@ h3.sub{font-size:30px;margin:30px 0 10px}
         <button class="btn peq" id="addObj" type="button">+ Objeto</button>
         <button class="btn peq" id="addLuz" type="button">+ Foco de luz</button>
       </div>
-      <div id="sel" class="painel" style="padding:12px" hidden></div>
     </div>
   </div>
+  <div class="proximo"><p>Marcação pronta? Escreva o roteiro quadro a quadro.</p><a class="btn pri" href="#roteiro">Ir para o roteiro</a></div>
 </section>
 
 <!-- ============ ROTEIRO ============ -->
@@ -263,6 +317,7 @@ h3.sub{font-size:30px;margin:30px 0 10px}
   <h3 class="sub">Elementos da encenação</h3>
   <p class="mini" style="margin-top:-4px">Encenar é decidir como cada elemento conta a mesma história. Responda em poucas palavras.</p>
   <div class="rot-grade" id="elementos"></div>
+  <div class="proximo"><p>Tudo escrito? Gere o documento do grupo para entregar.</p><a class="btn pri" href="#documento">Gerar o documento</a></div>
   <h3 class="sub">Ficha da cena</h3>
   <div class="linha" style="margin-bottom:10px"><button class="btn pri" id="copiarFicha" type="button">Copiar a ficha</button><span class="mini" id="copiado" aria-live="polite"></span></div>
   <div class="ficha" id="ficha"></div>
@@ -271,7 +326,7 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 <!-- ============ DOCUMENTO ============ -->
 <style>
 .doc-form{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:16px}
-.doc-acoes{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px;margin-bottom:12px;border-bottom:2px solid var(--line)}
+.doc-acoes{position:sticky;top:var(--navh);z-index:6;background:var(--bg);padding-block:10px;margin-bottom:12px;border-bottom:2px solid var(--line)}
 .folha{background:#fff;color:#1d1416;max-width:860px;margin:0 auto;padding:clamp(20px,5vw,56px);border-radius:6px;box-shadow:0 1px 0 #e4d5d6,0 12px 40px rgba(60,10,25,.14);font-size:16px;line-height:1.55}
 .folha .sobre{margin:0;font-size:14px;color:#6d5a5f}
 .folha h1{font-size:clamp(34px,6vw,50px);margin:6px 0 10px;color:#1d1416}
@@ -341,7 +396,7 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 .grupo details{border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
 .grupo summary{cursor:pointer;font-weight:700;min-height:32px}
 .crit{display:grid;gap:4px;margin:8px 0}
-.crit .seg button{min-height:34px;font-size:13px;padding:2px 10px}
+.crit .seg button{min-height:40px;font-size:14px;padding:2px 12px}
 .crit p{font-size:14px}
 .nota{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:22px}
 .lista{display:grid;gap:10px;padding:0;margin:0;list-style:none}
@@ -508,6 +563,7 @@ h3.sub{font-size:30px;margin:30px 0 10px}
 footer{background:var(--vel);color:#f6dfe6;margin-top:30px}
 footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
 </style>
+<div id="toast" role="status" aria-live="polite" hidden><span id="toastTxt"></span><button id="toastAc" type="button" hidden></button></div>
 <footer><div class="wrap"><span>Marcação · cenas curtas para aulas de Teatro no Ensino Médio</span><span>Ideia e mediação: Reuel Gomes · reuel.aulas@gmail.com · DOI <a href="https://doi.org/10.5281/zenodo.25109960" style="color:#fff">10.5281/zenodo.25109960</a></span></div></footer>
 
 <script>
@@ -651,7 +707,16 @@ function cenaDe(c,ano){
     rot:{inicio:cap(lista(c.quem.l))+' ('+c.quem.rel+') '+emL(c.onde)+', '+c.oque+'.',conf:V.includes('conf')?cap(c.conf)+'.':'',virada:V.includes('ese')?cap(c.ese):'',fim:''},
     el:{espaco:ESP[esp]+'.',corpo:'',figurino:'',luz:/lanterna/.test(c.rest)?'Uma lanterna de celular.':(L?L.luz:''),som:'',objeto:''}});
 }
-function abreCena(c){S.cena=arruma(c);S.exemplo=false;sel=null;hist=[];fut=[];guarda();location.hash='palco';}
+function abreCena(c){
+  if(S.cena&&!S.exemplo){const L=lerCenas(),j=JSON.stringify(S.cena);if(!L.some(x=>JSON.stringify(x.cena)===j)){const d=new Date();L.unshift({quando:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),cena:clone(S.cena)});ls.set('marcacao.cenas.v1',L.slice(0,60));toast('A cena anterior foi guardada em Minhas cenas.');}}
+  S.cena=arruma(c);S.exemplo=false;sel=null;hist=[];fut=[];guarda();location.hash='palco';
+}
+let toastT=0;
+function toast(msg,acao,fn){const T=$('#toast'),b=$('#toastAc');$('#toastTxt').textContent=msg;b.hidden=!acao;b.textContent=acao||'';b.onclick=()=>{T.hidden=true;if(fn)fn();};T.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{T.hidden=true;},acao?7000:4000);}
+$('#paraPalco2').onclick=()=>$('#paraPalco').click();
+$('#projFrase').onclick=()=>tela(document.querySelector('.resumo'));
+if(ls.get('marcacao.comoX'))$('#como').hidden=true;
+$('#comoX').onclick=()=>{$('#como').hidden=true;ls.set('marcacao.comoX',1);};
 $('#paraPalco').onclick=()=>abreCena(cenaDe(S.c,S.ano));
 
 /* ---------- palco ---------- */
@@ -765,7 +830,7 @@ function rSel(){
   if(!it||!Q().p[it.id]){box.hidden=true;return;}
   box.hidden=false;
   const p=Q().p[it.id],tipo=it.k==='ator'?'Ator':it.k==='luz'?'Foco de luz':OBJ[it.tipo];
-  box.innerHTML='<label class="f">'+tipo+' · nome <input type="text" id="selNome" value="'+esc(it.nome)+'"></label>'+
+  box.innerHTML='<div class="topo-sel"><label class="f">'+tipo+' · nome <input type="text" id="selNome" value="'+esc(it.nome)+'"></label><button class="btn peq" type="button" id="selOk">Pronto</button></div>'+
    (it.k==='ator'?'<div class="cores" role="group" aria-label="Cor da fita">'+COR.map(c=>'<button type="button" data-cor="'+c+'" style="background:'+c+'" aria-label="Cor da fita '+c+'" aria-pressed="'+(it.cor===c)+'"></button>').join('')+'</div><div><p class="f" style="margin:0 0 6px">Nível neste quadro</p><div class="seg">'+NIV.map((v,i)=>'<button type="button" data-niv="'+i+'" aria-pressed="'+((p.n||0)===i)+'">'+v+'</button>').join('')+'</div></div>':'')+
    (it.k!=='luz'?'<div class="linha"><button class="btn peq" type="button" data-gira="-45">↺ Girar</button><button class="btn peq" type="button" data-gira="45">Girar ↻</button><button class="btn peq" type="button" data-gira="0">De frente para a plateia</button></div>':'')+
    '<div class="linha"><button class="btn peq" type="button" id="selCoxia">Sai para a coxia</button><button class="btn peq" type="button" id="selDel">Apagar da cena toda</button></div>';
@@ -778,8 +843,9 @@ $('#sel').addEventListener('click',e=>{
   if(cor){snap();it.cor=cor.dataset.cor;}
   else if(g){snap();const v=+g.dataset.gira;p.r=v===0?0:((p.r||0)+v)%360;}
   else if(nv){snap();p.n=+nv.dataset.niv;}
-  else if(e.target.id==='selCoxia'){snap();delete Q().p[it.id];sel=null;}
-  else if(e.target.id==='selDel'){snap();C().itens=C().itens.filter(x=>x!==it);C().quadros.forEach(q=>delete q.p[it.id]);sel=null;}
+  else if(e.target.id==='selOk'){sel=null;}
+  else if(e.target.id==='selCoxia'){snap();delete Q().p[it.id];sel=null;toast(it.nome+' saiu para a coxia.','Desfazer',()=>$('#desf').click());}
+  else if(e.target.id==='selDel'){snap();C().itens=C().itens.filter(x=>x!==it);C().quadros.forEach(q=>delete q.p[it.id]);sel=null;toast(it.nome+' foi apagado da cena.','Desfazer',()=>$('#desf').click());}
   else return;
   rPalco();guarda();
 });
@@ -812,7 +878,7 @@ $('#quadros').addEventListener('click',e=>{const b=e.target.closest('[data-q]');
 $('#qAnt').onclick=()=>{if(C().atual>0){C().atual--;rPalco();guarda();}};
 $('#qProx').onclick=()=>{if(C().atual<C().quadros.length-1){C().atual++;rPalco();guarda();}};
 $('#qNovo').onclick=()=>{snap();const c=C(),q=Q();c.quadros.splice(c.atual+1,0,{n:'Quadro '+(c.atual+2),txt:'',fala:'',deixa:'',seg:30,p:clone(q.p)});c.atual++;rPalco();guarda();};
-$('#qDel').onclick=()=>{const c=C();if(c.quadros.length<2)return;snap();c.quadros.splice(c.atual,1);c.atual=Math.max(0,c.atual-1);rPalco();guarda();};
+$('#qDel').onclick=()=>{const c=C();if(c.quadros.length<2){toast('A cena precisa de pelo menos um quadro.');return;}snap();const n=c.quadros[c.atual].n||'Quadro';c.quadros.splice(c.atual,1);c.atual=Math.max(0,c.atual-1);rPalco();guarda();toast('Quadro «'+n+'» apagado.','Desfazer',()=>$('#desf').click());};
 $('#qNome').oninput=e=>{Q().n=e.target.value;guarda();};
 $('#qTxt').oninput=e=>{Q().txt=e.target.value;guarda();};
 $('#qFala').oninput=e=>{Q().fala=e.target.value;guarda();};
@@ -821,7 +887,22 @@ $('#espacos').addEventListener('click',e=>{const b=e.target.closest('[data-esp]'
 $('#luzBtn').onclick=()=>{C().luz=!C().luz;rPalco();guarda();};
 $('#coxia').addEventListener('click',e=>{const b=e.target.closest('[data-entra]');if(!b)return;snap();Q().p[b.dataset.entra]={x:.5,y:.62,r:0,n:0};sel=b.dataset.entra;rPalco();guarda();});
 $('#addObjTipo').innerHTML=Object.keys(OBJ).map(k=>'<option value="'+k+'">'+OBJ[k]+'</option>').join('');
-const novo=it=>{snap();C().itens.push(it);Q().p[it.id]={x:.5,y:.5,r:0,n:0};sel=it.id;rPalco();guarda();};
+function vaga(){const ps=Object.values(Q().p);let m=null,best=-1;[.3,.5,.7].forEach(y=>[.15,.32,.5,.68,.85].forEach(x=>{const d=ps.length?Math.min(...ps.map(p=>Math.hypot(p.x-x,(p.y-y)*.7))):1;if(d>best){best=d;m={x,y};}}));return m;}
+const novo=it=>{snap();C().itens.push(it);const v=vaga();Q().p[it.id]={x:v.x,y:v.y,r:0,n:0};sel=it.id;rPalco();guarda();};
+svg.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.tk'))e.preventDefault();},{passive:false});
+document.addEventListener('keydown',e=>{
+  if($('#palco').hidden||anim)return;
+  const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName);if(typing)return;
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&(e.key==='z'||e.key==='Z')){e.preventDefault();$(e.shiftKey?'#refz':'#desf').click();return;}
+  if(mod&&(e.key==='y'||e.key==='Y')){e.preventDefault();$('#refz').click();return;}
+  if(!sel||!Q().p[sel])return;
+  if(e.key==='Escape'){sel=null;rPalco();return;}
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('#sel').querySelector('#selCoxia').click();return;}
+  if(e.key==='['||e.key===']'){e.preventDefault();snap();const p=Q().p[sel];p.r=((p.r||0)+(e.key===']'?45:-45))%360;rPalco();guarda();return;}
+  const M={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];
+  if(M&&tg!==svg){e.preventDefault();snap();const p=Q().p[sel];p.x=Math.max(-.08,Math.min(1.08,p.x+M[0]));p.y=Math.max(-.05,Math.min(1.25,p.y+M[1]));desenha();rDicas();guarda();}
+});
 $('#addAtor').onclick=()=>{const n=C().itens.filter(i=>i.k==='ator').length;novo({id:uid(),k:'ator',nome:'Ator '+(n+1),cor:COR[n%COR.length],desc:'',quer:'',gesto:'',fig:''});};
 $('#addObj').onclick=()=>{const t=$('#addObjTipo').value;novo({id:uid(),k:'obj',tipo:t,nome:OBJ[t]});};
 $('#addLuz').onclick=()=>{const n=C().itens.filter(i=>i.k==='luz').length;novo({id:uid(),k:'luz',nome:'Foco '+(n+1)});};
@@ -839,6 +920,7 @@ $('#qPlay').onclick=()=>{
   anim={};
   const mostra=k=>{const q=c.quadros[k];leg.hidden=false;leg.textContent=(k+1)+'. '+(q.n?q.n+': ':'')+(q.txt||'')+(q.fala?' — '+q.fala:'')+(q.deixa?' [deixa: '+q.deixa+']':'');};
   c.atual=0;desenha(c.quadros[0].p);mostra(0);
+  const pl=$('#planta'),rb=pl.getBoundingClientRect();if(rb.top<0||rb.bottom>innerHeight)pl.scrollIntoView({block:'start',behavior:reduz?'auto':'smooth'});
   const passo=now=>{
     if(!anim)return;
     const el=now-t0;
@@ -1061,13 +1143,27 @@ if(!naClaude&&/^https:$/.test(location.protocol)){
 
 /* ---------- navegação ---------- */
 const SECS=['sortear','palco','roteiro','documento','aula','cenas','fundamentos'];
-function rota(){
+const EXTRA=['aula','cenas','fundamentos'];
+function rota(foco){
   const h=location.hash.slice(1),v=SECS.includes(h)?h:'sortear';
   SECS.forEach(s=>{document.getElementById(s).hidden=s!==v;});
-  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('#abas a,#maisMenu a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(EXTRA.includes(v))$('#maisBtn').setAttribute('aria-current','page');else $('#maisBtn').removeAttribute('aria-current');
+  fechaMais();
   if(v==='sortear')rCartas();if(v==='palco')rPalco();if(v==='roteiro')rRoteiro();if(v==='documento')rDoc();if(v==='aula')rAula();if(v==='cenas')rCenas();
+  if(foco){const h2=document.querySelector('#'+v+' h2');if(h2){h2.tabIndex=-1;h2.focus({preventScroll:true});}}
 }
-addEventListener('hashchange',()=>{if(anim)paraAnim();rota();scrollTo(0,0);});
+/* menu Mais (celular em pé) */
+const mb=$('#maisBtn'),mm=$('#maisMenu');
+function fechaMais(){mm.hidden=true;mb.setAttribute('aria-expanded','false');}
+mb.onclick=e=>{e.stopPropagation();const ab=mm.hidden;mm.hidden=!ab;mb.setAttribute('aria-expanded',String(ab));if(ab)mm.querySelector('a').focus();};
+document.addEventListener('click',e=>{if(!mm.hidden&&!mm.contains(e.target)&&e.target!==mb)fechaMais();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden){fechaMais();mb.focus();}});
+/* altura das abas presas no alto, para as barras de ação ficarem logo abaixo */
+const abas=$('#abas');
+const medeAbas=()=>{const fixoEmBaixo=getComputedStyle(abas).position==='fixed';document.documentElement.style.setProperty('--navh',fixoEmBaixo?'0px':abas.offsetHeight+'px');};
+new ResizeObserver(medeAbas).observe(abas);addEventListener('resize',medeAbas);medeAbas();
+addEventListener('hashchange',()=>{if(anim)paraAnim();rota(true);scrollTo(0,0);});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#palco').hidden&&!anim)desenha();},150);});
 rota();
 }
