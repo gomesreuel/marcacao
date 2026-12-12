@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar este aplicativo, cite-o assim."
+title: "Marcação: criação de cenas curtas para aulas de Teatro no Ensino Médio"
+type: software
+authors:
+  - family-names: "Silva"
+    given-names: "Reuel Gomes da"
+    email: "reuel.aulas@gmail.com"
+license: MIT
+url: "https://gomesreuel.github.io/marcacao/"
+repository-code: "https://github.com/gomesreuel/marcacao"
+version: "1.0.0"
+date-released: "2026-12-12"
+keywords:
+  - teatro
+  - ensino de teatro
+  - encenação
+  - Ensino Médio

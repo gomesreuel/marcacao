@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcação</title>
+<meta name="claude:search" content="Aplicativo para criar cenas curtas de teatro na sala de aula do Ensino Médio. Sorteia quem, onde, o quê, conflito, linguagem cênica e um desafio de encenação, com fichas por ano; marca atores, objetos e luzes numa planta do palco, quadro a quadro, com dicas de marcação e a cena animada. Tem roteiro em quadros com personagens, deixas e duração, modo aula com cronômetro, grupos, rubrica de avaliação e sequência de aulas, glossário de teatro e um documento do grupo para baixar em Word com a planta de cada quadro. Parecido com um caderno de direção ou um gerador de improviso.">
+<meta name="theme-color" content="#6e1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marcação">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e1230'/%3E%3Crect x='6' y='27' width='52' height='11' fill='%23ffd23f' transform='rotate(-38 32 32)'/%3E%3Crect x='6' y='27' width='52' height='11' fill='%2322c1d6' transform='rotate(38 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Marcação: o palco preto da sala de ensaio, o veludo do pano de boca e as fitas coloridas que marcam o chão */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1ee,#130a0d);--ink:light-dark(#1d1416,#f4eaeb);--mute:light-dark(#6d5a5f,#b9a5a9);--card:light-dark(#fff,#1e1317);--line:light-dark(#e4d5d6,#3b262c);--vel:light-dark(#6e1230,#55102a);--vel2:light-dark(#8d1a3f,#7a1a3c);--chao:#26201f;--am:#ffd23f;--ci:#22c1d6;--ro:#ff5c8a;--ve:#8fd14f;--la:#ff8c42;--li:#b49cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ci);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--vel);color:#fff}
+.topo{display:flex;align-items:center;gap:14px 24px;padding-block:18px 10px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.marca svg{width:52px;height:52px;flex:none}
+.marca h1{font-size:clamp(38px,6vw,52px)}
+.topo p{margin:0;max-width:52ch;color:#f6dfe6;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#f6dfe6;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:hover:not([aria-current]){background:var(--vel2)}
+#instalar{margin-left:auto;background:#fff;color:var(--vel);border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:700}
+.dica-ios{background:var(--vel2);color:#fff;font-size:15px;padding:8px max(16px,4vw)}
+header{padding-top:env(safe-area-inset-top,0px)}
+/* celular deitado: cabeçalho enxuto para sobrar tela para o palco */
+@media (orientation:landscape) and (max-height:520px){
+ .topo{padding-block:6px 2px}.topo p{display:none}.marca svg{width:34px;height:34px}.marca h1{font-size:30px}
+ nav a{padding:8px 12px;min-height:40px}
+ main section{padding-block:14px}.sec-h p{display:none}.sec-h h2{font-size:30px}
+}
+</style>
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#sortear" aria-label="Marcação, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="27" width="52" height="11" rx="1.5" fill="#ffd23f" transform="rotate(-38 32 32)"/><rect x="6" y="27" width="52" height="11" rx="1.5" fill="#22c1d6" transform="rotate(38 32 32)" opacity=".95"/><circle cx="32" cy="32" r="4.5" fill="#6e1230"/></svg>
+      <h1>Marcação</h1>
+    </a>
+    <p>Crie, marque e mostre cenas curtas na aula de Teatro do Ensino Médio: do sorteio da situação à planta do palco, ao roteiro e à roda de conversa.</p>
+    <button id="instalar" type="button" hidden>Instalar o app</button>
+  </div>
+  <div class="dica-ios" id="dicaIos" hidden>Para instalar no iPhone ou iPad: toque em Compartilhar e depois em «Adicionar à Tela de Início».</div>
+  <nav class="wrap" aria-label="Seções">
+    <a href="#sortear">Ponto de partida</a>
+    <a href="#palco">Palco</a>
+    <a href="#roteiro">Roteiro</a>
+    <a href="#documento">Documento</a>
+    <a href="#aula">Modo aula</a>
+    <a href="#cenas">Minhas cenas</a>
+    <a href="#fundamentos">Fundamentos</a>
+  </nav>
+</header>
+
+<style>
+main section{padding-block:clamp(22px,3vw,40px)}
+.sec-h{margin-bottom:18px}
+.sec-h h2{font-size:clamp(32px,5vw,46px)}
+.sec-h p{margin:6px 0 0;color:var(--mute);max-width:66ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.btn.pri{background:var(--vel);border-color:var(--vel);color:#fff}
+.btn.pri:hover{background:var(--vel2)}
+.btn:hover:not(:disabled){border-color:var(--mute)}
+.btn.peq{min-height:40px;padding:6px 12px;font-size:15px}
+.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f,.f{display:grid;gap:4px;font-weight:700;font-size:15px}
+select,input[type=text],input[type=number],textarea{font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:44px}
+textarea{width:100%;resize:vertical;min-height:72px;line-height:1.45}
+.mini{font-size:14px;color:var(--mute)}
+.exemplo{font-size:14px;color:var(--mute);font-style:italic}
+h3.sub{font-size:30px;margin:30px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:4px 12px;font-size:15px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--vel);border-color:var(--vel);color:#fff}
+</style>
+<main>
+
+<!-- ============ PONTO DE PARTIDA ============ -->
+<style>
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.carta{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 16px 14px;display:grid;gap:8px;align-content:start}
+.carta .fita{position:absolute;top:-9px;left:18px;width:74px;height:18px;border-radius:2px;transform:rotate(-4deg)}
+.carta h3{font-size:30px}
+.carta .d{font-size:14px;color:var(--mute);margin:-4px 0 2px}
+.carta .v{font-size:19px;font-weight:700;line-height:1.35;min-height:2.7em}
+.carta .v small{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:4px}
+.carta .g{font-size:14px;margin:0;padding-top:8px;border-top:1px dashed var(--line)}
+.carta .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.carta.preso{border-color:var(--ink)}
+.trava[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:14px}
+.resumo{margin-top:22px;background:var(--chao);color:#f4eaeb;border-radius:16px;padding:20px clamp(16px,3vw,28px);display:grid;gap:10px}
+.resumo h3{font-size:34px;color:var(--am)}
+.resumo p{margin:0;font-size:18px;max-width:75ch}
+.resumo .mini{color:#c9b5b9}
+</style>
+<section id="sortear" class="wrap">
+  <div class="sec-h">
+    <h2>Ponto de partida</h2>
+    <p>As fichas armam a cena: Quem, Onde e O quê (a tríade dos jogos teatrais), um conflito, uma circunstância, a linguagem da encenação e um desafio. O ano escolhe quantas fichas entram. Trave as que quiser manter e sorteie de novo as outras.</p>
+  </div>
+  <div class="ctrl">
+    <label class="f">Ano
+      <select id="ano"><option value="1">1º ano: Quem, Onde, O quê</option><option value="2">2º ano: + conflito e «e se»</option><option value="3">3º ano: todas as fichas</option></select></label>
+    <label class="f">Tema
+      <select id="tema"><option value="">Livre</option><option value="e">Escola</option><option value="f">Família e casa</option><option value="t">Trabalho</option><option value="c">Cidade</option><option value="n">Natureza e ambiente</option><option value="p">Cultura popular</option><option value="d">Tecnologia e redes</option></select></label>
+    <label class="f">Pessoas no grupo
+      <select id="npes"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <div class="linha" style="margin-bottom:18px">
+    <button class="btn pri" id="sortTudo" type="button">Sortear as soltas</button>
+    <button class="btn" id="desfaz" type="button" disabled>Voltar ao sorteio anterior</button>
+    <button class="btn" id="paraPalco" type="button">Levar para o palco</button>
+  </div>
+  <p class="exemplo" id="exMarca">Exemplo pronto para explorar: a cena da cantina já está no palco. Sorteie as fichas ou leve uma nova cena para o palco.</p>
+  <div class="cartas" id="cartas"></div>
+  <div class="resumo" aria-live="polite">
+    <h3>A cena em uma frase</h3>
+    <p id="frase"></p>
+    <p class="mini" id="lingDica"></p>
+  </div>
+</section>
+
+<!-- ============ PALCO ============ -->
+<style>
+.palco-grade{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.palco-grade{grid-template-columns:minmax(0,1fr)}}
+@media (orientation:landscape) and (max-height:520px){.palco-grade{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}.palco-grade>div:first-child{position:sticky;top:0;align-self:start}.planta{padding:6px}.planta svg{max-height:calc(100vh - 150px);width:auto;max-width:100%;margin:0 auto}}
+@media (min-width:901px) and (max-height:820px){.palco-grade>div:first-child{position:sticky;top:8px;align-self:start}}
+.planta{background:var(--chao);border-radius:16px;padding:10px}
+.planta:fullscreen{display:grid;align-content:center;padding:2vw;border-radius:0}
+.planta svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
+.planta:fullscreen svg{max-height:86vh}
+.legenda-palco{color:#fff;background:#3b2a2e;margin:8px 4px 2px;padding:10px 14px;border-radius:10px;font-size:16px}
+.planta:fullscreen .legenda-palco{font-size:24px}
+.quadros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.quadros button{flex:none;scroll-snap-align:start;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px 12px;font-weight:700;max-width:220px;text-align:left}
+.quadros button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quadros button small{display:block;font-weight:400;font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.painel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.painel h3{font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cores{display:flex;gap:8px;flex-wrap:wrap}
+.cores button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.dicas{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.dicas li{padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line);font-size:15px}
+.dicas li.alerta{border-color:var(--la)}
+.dicas li.ok{border-color:var(--ve)}
+</style>
+<section id="palco" class="wrap" hidden>
+  <div class="sec-h">
+    <h2 id="palcoTitulo">Palco</h2>
+    <p>Arraste atores, objetos e focos de luz na planta. Cada quadro é uma imagem da cena; as linhas tracejadas mostram o deslocamento desde o quadro anterior. As dicas abaixo da planta leem a marcação como a plateia veria. «Passar a cena» anima tudo do começo ao fim.</p>
+  </div>
+  <div class="palco-grade">
+    <div>
+      <div class="planta" id="planta">
+        <svg id="svg" viewBox="0 0 1000 680" role="img" tabindex="0" aria-label="Planta baixa do palco com a marcação do quadro atual. Com um elemento escolhido, as setas do teclado o movem."></svg>
+        <div class="legenda-palco" id="legPalco" hidden></div>
+      </div>
+      <p class="mini">Direita e esquerda são as do ator, de frente para a plateia. Toque num elemento para editar; toque no vazio para soltar. Com um elemento escolhido, as setas do teclado o movem.</p>
+      <div class="quadros" id="quadros" role="toolbar" aria-label="Quadros da cena"></div>
+      <div class="linha">
+        <button class="btn peq" id="qAnt" type="button" aria-label="Quadro anterior">◀</button>
+        <button class="btn peq" id="qProx" type="button" aria-label="Próximo quadro">▶</button>
+        <button class="btn peq" id="qNovo" type="button">+ Quadro (copia este)</button>
+        <button class="btn peq" id="qDel" type="button">Apagar quadro</button>
+        <button class="btn peq" id="desf" type="button">Desfazer</button>
+        <button class="btn peq" id="refz" type="button">Refazer</button>
+        <button class="btn peq" id="cheia" type="button">Tela cheia</button>
+        <button class="btn peq pri" id="qPlay" type="button">Passar a cena</button>
+      </div>
+      <h3 class="sub" style="font-size:26px;margin-top:22px">Leitura da marcação</h3>
+      <ul class="dicas" id="dicas" aria-live="polite"></ul>
+    </div>
+    <div class="painel">
+      <label class="f">Nome do quadro <input type="text" id="qNome"></label>
+      <label class="f">O que acontece neste quadro
+        <textarea id="qTxt" rows="2"></textarea></label>
+      <label class="f">Fala ou rubrica
+        <textarea id="qFala" rows="2"></textarea></label>
+      <div>
+        <p class="f" style="margin:0 0 6px">Espaço e plateia</p>
+        <div class="seg" id="espacos"></div>
+      </div>
+      <div>
+        <p class="f" style="margin:0 0 6px">Luz</p>
+        <div class="seg"><button type="button" id="luzBtn" aria-pressed="false">Ver só os focos acesos</button></div>
+      </div>
+      <div>
+        <p class="f" style="margin:0 0 6px">Na coxia (fora de cena neste quadro)</p>
+        <div class="chips" id="coxia"></div>
+      </div>
+      <div class="linha">
+        <button class="btn peq" id="addAtor" type="button">+ Ator</button>
+        <select id="addObjTipo" aria-label="Tipo de objeto"></select>
+        <button class="btn peq" id="addObj" type="button">+ Objeto</button>
+        <button class="btn peq" id="addLuz" type="button">+ Foco de luz</button>
+      </div>
+      <div id="sel" class="painel" style="padding:12px" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROTEIRO ============ -->
+<style>
+.rot-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.passos{display:grid;gap:10px}
+.passo{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px}
+.passo b{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:26px;line-height:1;min-width:1.4em}
+.passo .seg-n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.passo .seg-n input{width:84px}
+@media(max-width:760px){.passo{grid-template-columns:auto minmax(0,1fr)}.passo>label,.passo>.seg-n{grid-column:2}}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.per{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.per h4{font-size:26px;display:flex;align-items:center;gap:10px}
+.per h4 i{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
+.dur{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:8px 0 0}
+.dur strong{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:40px;line-height:1}
+.dur .barra{flex:1 1 220px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.dur .barra i{display:block;height:100%;background:var(--vel2)}
+.ficha{background:var(--chao);color:#f4eaeb;border-radius:14px;padding:18px;white-space:pre-wrap;font-size:15px;line-height:1.5;max-height:440px;overflow:auto}
+</style>
+<section id="roteiro" class="wrap" hidden>
+  <div class="sec-h">
+    <h2>Roteiro</h2>
+    <p>Como no canovaccio da commedia dell'arte, o roteiro é uma sequência de ações, não um texto decorado. Cada quadro do palco vira um passo, com a deixa técnica (luz ou som) e o tempo estimado; as falas nascem da improvisação e só depois se fixam.</p>
+  </div>
+  <label class="f" style="max-width:520px">Título da cena <input type="text" id="titulo"></label>
+  <h3 class="sub">Estrutura</h3>
+  <div class="rot-grade" id="estrutura"></div>
+  <h3 class="sub">Personagens</h3>
+  <p class="mini" style="margin-top:-4px">Para cada personagem: o que quer, o que a impede e um gesto que a reconheça de longe.</p>
+  <div class="pers" id="pers"></div>
+  <h3 class="sub">A cena quadro a quadro</h3>
+  <div class="passos" id="passos"></div>
+  <div class="dur" aria-live="polite"><span>Duração estimada</span><strong id="durT">0:00</strong><div class="barra"><i id="durB"></i></div><span class="mini" id="durM"></span></div>
+  <h3 class="sub">Elementos da encenação</h3>
+  <p class="mini" style="margin-top:-4px">Encenar é decidir como cada elemento conta a mesma história. Responda em poucas palavras.</p>
+  <div class="rot-grade" id="elementos"></div>
+  <h3 class="sub">Ficha da cena</h3>
+  <div class="linha" style="margin-bottom:10px"><button class="btn pri" id="copiarFicha" type="button">Copiar a ficha</button><span class="mini" id="copiado" aria-live="polite"></span></div>
+  <div class="ficha" id="ficha"></div>
+</section>
+
+<!-- ============ DOCUMENTO ============ -->
+<style>
+.doc-form{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:16px}
+.doc-acoes{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px;margin-bottom:12px;border-bottom:2px solid var(--line)}
+.folha{background:#fff;color:#1d1416;max-width:860px;margin:0 auto;padding:clamp(20px,5vw,56px);border-radius:6px;box-shadow:0 1px 0 #e4d5d6,0 12px 40px rgba(60,10,25,.14);font-size:16px;line-height:1.55}
+.folha .sobre{margin:0;font-size:14px;color:#6d5a5f}
+.folha h1{font-size:clamp(34px,6vw,50px);margin:6px 0 10px;color:#1d1416}
+.folha h2{font-size:28px;margin:30px 0 10px;padding-bottom:4px;border-bottom:3px solid #6e1230;color:#1d1416}
+.folha h3{font-size:22px;margin:22px 0 6px;color:#1d1416}
+.folha table{width:100%;border-collapse:collapse;font-size:15px}
+.folha th,.folha td{border:1px solid #e4d5d6;padding:7px 10px;text-align:left;vertical-align:top}
+.folha th{background:#f7f1ee;width:28%}
+.folha .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 18px;margin:0 0 6px;font-size:15px}
+.folha .meta b{display:block;font-size:13px;color:#6d5a5f}
+.folha .frase{background:#26201f;color:#f4eaeb;border-radius:8px;padding:14px 16px;font-size:17px}
+.folha .qd svg{display:block;width:100%;height:auto;border-radius:6px;margin:6px 0}
+.folha .qd p{margin:4px 0}
+.folha .fim{margin-top:30px;font-size:13px;color:#6d5a5f;border-top:1px solid #e4d5d6;padding-top:10px}
+.folha .vazio{color:#a8928f;font-style:italic}
+@media print{header,nav,footer,.doc-form,.doc-acoes,#documento .sec-h{display:none!important}body{background:#fff}main section{padding:0}.folha{box-shadow:none;padding:0;max-width:none}.folha .qd{break-inside:avoid}}
+</style>
+<section id="documento" class="wrap" hidden>
+  <div class="sec-h">
+    <h2>Documento do grupo</h2>
+    <p>Reúne toda a ideia da cena num documento para entregar: o sorteio, as personagens, a estrutura, cada quadro com a planta do palco, os elementos da encenação e a reflexão do grupo. Baixe em Word (.docx), que também abre no Google Docs, ou copie o texto.</p>
+  </div>
+  <div class="doc-form">
+    <label class="f">Integrantes do grupo<textarea id="dGrupo" rows="3" placeholder="Um nome por linha"></textarea></label>
+    <div style="display:grid;gap:10px">
+      <label class="f">Turma<input type="text" id="dTurma" placeholder="Ex.: 2º ano B"></label>
+      <label class="f">Data<input type="text" id="dData"></label>
+      <label class="f">Professor ou professora<input type="text" id="dProf"></label>
+    </div>
+    <label class="f">O que queríamos mostrar<textarea id="dQueria" rows="3"></textarea></label>
+    <label class="f">O que descobrimos fazendo<textarea id="dDescob" rows="3"></textarea></label>
+    <label class="f">O que mudaríamos numa próxima versão<textarea id="dMuda" rows="3"></textarea></label>
+  </div>
+  <div class="doc-acoes linha">
+    <button class="btn pri" id="docxBtn" type="button" hidden>Baixar em Word (.docx)</button>
+    <button class="btn" id="impBtn" type="button" hidden>Imprimir ou salvar em PDF</button>
+    <button class="btn" id="docCopia" type="button">Copiar o texto</button>
+    <span class="mini" id="docMsg" aria-live="polite"></span>
+  </div>
+  <article class="folha" id="folha"></article>
+</section>
+
+<!-- ============ MODO AULA ============ -->
+<style>
+.aula-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.aula-grade{grid-template-columns:minmax(0,1fr)}}
+.relogio{background:var(--vel);color:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.relogio:fullscreen{border-radius:0;align-content:center;justify-items:center;text-align:center}
+.relogio .t{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:clamp(72px,12vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+.relogio:fullscreen .t{font-size:30vh}
+.relogio:fullscreen .e{font-size:5vh}
+.relogio .e{font-size:22px;font-weight:700}
+.relogio .btn{background:transparent;color:#fff;border-color:#f6dfe6}
+.relogio .btn.pri{background:#fff;color:var(--vel);border-color:#fff}
+.relogio.acabou .t{color:var(--am)}
+.etapas{display:grid;gap:6px}
+.etapa{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.etapa.ativa{border-color:var(--ink)}
+.etapa .bar{height:6px;border-radius:3px;background:var(--line);grid-column:1/-1;overflow:hidden}
+.etapa .bar i{display:block;height:100%;background:var(--vel2)}
+.etapa input{width:92px;text-align:right}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px}
+.grupo{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.grupo h4{font-size:26px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.grupo h4 span{font-family:"Atkinson Hyperlegible",sans-serif;font-size:14px;font-weight:700;color:var(--mute)}
+.grupo p{margin:0;font-size:15px}
+.grupo details{border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.grupo summary{cursor:pointer;font-weight:700;min-height:32px}
+.crit{display:grid;gap:4px;margin:8px 0}
+.crit .seg button{min-height:34px;font-size:13px;padding:2px 10px}
+.crit p{font-size:14px}
+.nota{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:22px}
+.lista{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.lista li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.lista li b{display:block;font-size:17px}
+.seq{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.seq li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.seq li::before{counter-increment:s;content:counter(s);grid-row:span 3;font-family:"Big Shoulders Stencil Display",sans-serif;font-size:40px;line-height:1;color:var(--vel2)}
+.seq b{font-size:17px}
+.seq span{font-size:15px}
+.seq em{font-size:14px;color:var(--mute);font-style:normal}
+</style>
+<section id="aula" class="wrap" hidden>
+  <div class="sec-h">
+    <h2>Modo aula</h2>
+    <p>Uma aula de cerca de 50 minutos: aquecer, sortear, criar em grupo, ensaiar, mostrar e conversar. Ajuste os minutos, projete o cronômetro em tela cheia e avalie cada grupo pela rubrica.</p>
+  </div>
+  <div class="aula-grade">
+    <div class="relogio" id="relogio">
+      <div class="e" id="etNome">Aquecimento</div>
+      <div class="t" id="tempo">05:00</div>
+      <div class="linha">
+        <button class="btn pri" id="tPlay" type="button">Começar</button>
+        <button class="btn" id="tProx" type="button">Próxima etapa</button>
+        <button class="btn" id="tZero" type="button">Recomeçar</button>
+        <button class="btn" id="tCheia" type="button">Projetar</button>
+      </div>
+      <label class="linha" style="font-size:15px"><input type="checkbox" id="tSom" style="width:22px;height:22px"> Sinal sonoro no fim de cada etapa</label>
+    </div>
+    <div class="etapas" id="etapas"></div>
+  </div>
+
+  <h3 class="sub">Grupos</h3>
+  <div class="linha">
+    <label class="f">Quantos grupos <select id="nGrupos"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <button class="btn pri" id="sortGrupos" type="button" style="align-self:end">Sortear para os grupos</button>
+    <button class="btn" id="ordem" type="button" style="align-self:end">Sortear a ordem das mostras</button>
+  </div>
+  <p class="mini" id="ordemTxt"></p>
+  <div class="grupos" id="grupos"></div>
+
+  <h3 class="sub">Sequência de seis aulas</h3>
+  <ol class="seq">
+    <li><b>O lugar existe pelo uso</b><span>Caminhada no espaço; jogos de Onde: o grupo constrói um lugar só com ações e objetos imaginários.</span><em>No app: ficha Onde, ano 1. Apreciação: o lugar ficou visível sem ser dito?</em></li>
+    <li><b>Personagem pelo corpo</b><span>Estátuas e caminhadas de personagem; ritmo, nível e um gesto que a identifique.</span><em>No app: ficha Quem; Roteiro, Personagens.</em></li>
+    <li><b>Ação e conflito</b><span>Uma ação física simples é interrompida por um obstáculo. O que a personagem quer, o que impede, onde a cena vira.</span><em>No app: fichas O quê, Conflito e E se…, ano 2.</em></li>
+    <li><b>Marcação</b><span>A cena em três quadros desenhados na planta. Corrigir quem está de costas ou encoberto; variar profundidade e níveis.</span><em>No app: Palco, Leitura da marcação, Passar a cena.</em></li>
+    <li><b>Linguagens da encenação</b><span>A mesma cena em duas linguagens (realista e épica, ou imagem e coro). O que muda no espaço, na luz, no som?</span><em>No app: ficha Linguagem, ano 3; Elementos da encenação.</em></li>
+    <li><b>Mostra e apreciação</b><span>Mostra das cenas na ordem sorteada; roda de apreciação; registro na rubrica e na ficha da cena.</span><em>No app: Modo aula, Grupos, Rubrica; Roteiro, Ficha.</em></li>
+  </ol>
+
+  <div class="aula-grade" style="margin-top:28px">
+    <div>
+      <h3 class="sub" style="margin-top:0">Aquecimentos</h3>
+      <ul class="lista">
+        <li><b>Espelho</b>Em duplas, um conduz e o outro reflete o movimento ao mesmo tempo, sem que se perceba quem lidera. Trabalha atenção e escuta do corpo.</li>
+        <li><b>Caminhada no espaço</b>Todos andam ocupando a sala por inteiro. O professor muda o ritmo (de 1 a 5), o nível (alto, médio, baixo) e pede paradas juntas, sem combinar.</li>
+        <li><b>Estátuas da palavra</b>Diga uma palavra (cidade, recreio, injustiça). Em 5 segundos, cada grupo forma uma imagem congelada com o corpo. Base do teatro-imagem.</li>
+        <li><b>Objeto que vira outro</b>Em roda, um objeto simples passa de mão em mão e vira outra coisa pelo uso: uma régua vira remo, microfone, espada. Treina a fisicalização.</li>
+        <li><b>Zip, zap, boing</b>Em roda, um impulso passa de pessoa a pessoa com palavra e gesto; quem erra inventa a próxima regra. Acorda a turma e a escuta do grupo.</li>
+        <li><b>Cruzar sem esbarrar</b>Duas filas atravessam a sala ao mesmo tempo, olhos abertos, sem combinar caminhos. Prepara entradas, saídas e cruzamentos da marcação.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">Roda de apreciação</h3>
+      <ul class="lista">
+        <li><b>O que vimos?</b>Quem eram, onde estavam, o que faziam. Ficou claro pelo corpo e pelos objetos, ou só pelas falas?</li>
+        <li><b>Onde estava o conflito?</b>O que alguém queria e o que impedia. Em que momento a cena virou?</li>
+        <li><b>Como a encenação contou?</b>Uso do espaço, da luz, do som, da relação com a plateia. A linguagem sorteada apareceu?</li>
+        <li><b>O desafio foi cumprido?</b>Como o grupo resolveu a restrição. Que solução surpreendeu?</li>
+        <li><b>E se fizéssemos de novo?</b>Uma sugestão concreta de marcação, ritmo ou imagem para a próxima versão.</li>
+        <li><b>E quem fez a cena?</b>O grupo conta o que pretendia e o que descobriu fazendo. A plateia fala depois de ver, quem fez fala depois de ouvir.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINHAS CENAS ============ -->
+<style>
+.codigo{display:grid;gap:10px;margin-top:26px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px}
+.codigo textarea{font-family:ui-monospace,Menlo,monospace;font-size:14px;min-height:96px}
+</style>
+<section id="cenas" class="wrap" hidden>
+  <div class="sec-h">
+    <h2>Minhas cenas</h2>
+    <p>As cenas ficam guardadas neste navegador, neste aparelho. Para levar uma cena a outro aparelho (do professor para os grupos, por exemplo), copie o código da cena e cole no outro.</p>
+  </div>
+  <div class="linha" style="margin-bottom:16px">
+    <button class="btn pri" id="salvar" type="button">Guardar a cena atual</button>
+    <button class="btn" id="nova" type="button">Começar cena nova</button>
+    <span class="mini" id="salvo" aria-live="polite"></span>
+  </div>
+  <div class="grupos" id="listaCenas"></div>
+  <div class="codigo">
+    <h3 style="font-size:28px">Código da cena</h3>
+    <p class="mini" style="margin:0">Copie e mande por mensagem; quem receber cola aqui e abre a mesma cena, com quadros, roteiro e marcação.</p>
+    <div class="linha"><button class="btn" id="codCopia" type="button">Copiar o código da cena atual</button><button class="btn pri" id="codAbre" type="button">Abrir o código colado</button><span class="mini" id="codMsg" aria-live="polite"></span></div>
+    <textarea id="codTxt" aria-label="Código da cena" placeholder="Cole aqui um código que começa com MARCACAO1:"></textarea>
+  </div>
+</section>
+
+<!-- ============ FUNDAMENTOS ============ -->
+<style>
+.fund{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.fund article{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.fund h3{font-size:28px;margin-bottom:6px}
+.fund p{margin:6px 0}
+.fund .ref{font-size:14px;color:var(--mute)}
+.def{background:var(--chao);color:#f4eaeb;border-radius:16px;padding:22px clamp(16px,3vw,30px);margin-bottom:18px}
+.def h3{font-size:36px;color:var(--am);margin-bottom:8px}
+.def p{max-width:78ch;margin:8px 0;font-size:17px}
+.elems{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.elems span{padding:6px 12px;border-radius:999px;font-weight:700;color:#1d1416;font-size:15px}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px 20px;margin:0}
+.glos div{border-top:2px solid var(--line);padding-top:8px}
+.glos dt{font-weight:700;font-size:17px}
+.glos dd{margin:2px 0 0;font-size:15px}
+.refs{columns:2 320px;gap:28px;padding-left:20px;font-size:15px}
+.refs li{margin-bottom:6px;break-inside:avoid}
+</style>
+<section id="fundamentos" class="wrap" hidden>
+  <div class="sec-h"><h2>Fundamentos</h2>
+  <p>O que o app põe em prática, com as referências para o professor aprofundar.</p></div>
+  <div class="def">
+    <h3>Encenar é escolher como mostrar</h3>
+    <p>A encenação é a passagem do texto (ou da ideia) para o palco: decidir onde cada corpo está, como se move, o que se vê, o que se ouve e qual é a relação com quem assiste. Quem faz essas escolhas é o encenador, que pode ser o próprio grupo. Numa cena curta de sala de aula, as decisões são poucas e por isso cada uma pesa.</p>
+    <p>Marcação é o desenho dessas escolhas no espaço: as posições e os deslocamentos dos atores, combinados para que a cena se repita igual e se leia de longe. O nome do app vem das fitas coloridas que marcam o chão do palco.</p>
+    <div class="elems"><span style="background:var(--am)">espaço e plateia</span><span style="background:var(--ci)">corpo e voz</span><span style="background:var(--ro)">figurino e adereço</span><span style="background:var(--ve)">luz</span><span style="background:var(--la)">som e trilha</span><span style="background:var(--li)">objeto e cenário</span></div>
+  </div>
+  <div class="fund">
+    <article><h3>Jogos teatrais</h3><p>A estrutura Quem, Onde e O quê organiza a improvisação: o grupo mostra pela ação física quem são as personagens, onde estão e o que fazem, sem precisar explicar com palavras. Cada jogo tem um foco, e a plateia avalia se o foco apareceu.</p><p>No app: as três primeiras fichas e a roda de apreciação.</p><p class="ref">Viola Spolin; no Brasil, Ingrid Koudela e Ricardo Japiassu.</p></article>
+    <article><h3>Circunstâncias propostas</h3><p>A atuação parte de perguntas concretas: quem sou, onde estou, o que quero, o que me impede, e se isto acontecesse comigo? O «e se» desloca o ator do cotidiano para a situação da personagem.</p><p>No app: as fichas Conflito e E se…, a linguagem realista e a aba Personagens.</p><p class="ref">Konstantin Stanislavski.</p></article>
+    <article><h3>Distanciamento e narrador</h3><p>Em vez de prender a plateia na ilusão, a cena se mostra como cena: um narrador interrompe, cartazes anunciam o que vem, o ator comenta a personagem. A peça didática faz do próprio jogo o lugar de aprender.</p><p>No app: a linguagem épica e o desafio de falar com a plateia.</p><p class="ref">Bertolt Brecht.</p></article>
+    <article><h3>Teatro-imagem e teatro-fórum</h3><p>Corpos congelados formam imagens de uma situação real; o grupo transforma a imagem do problema na imagem desejada. No fórum, a cena para no pior momento e alguém da plateia entra para tentar outra saída.</p><p>No app: as linguagens imagem e fórum, e o aquecimento das estátuas.</p><p class="ref">Augusto Boal.</p></article>
+    <article><h3>Corpo em três tempos</h3><p>Cada ação tem preparação, execução e parada nítidas. A marcação deixa de ser só lugar e passa a ser desenho do movimento, legível de longe e repetível.</p><p>No app: a linguagem física e o recurso «Passar a cena».</p><p class="ref">Vsévolod Meyerhold e a biomecânica.</p></article>
+    <article><h3>Tipos, máscaras e roteiro de ações</h3><p>Personagens-tipo com corpo exagerado, números cômicos que se repetem e um roteiro só de ações, preenchido pela improvisação. Daí vem a ideia de escrever a cena quadro a quadro.</p><p>No app: a aba Roteiro e a linguagem de máscara.</p><p class="ref">Commedia dell'arte (Itália, séculos XVI a XVIII).</p></article>
+    <article><h3>Coro e festa</h3><p>O coro grego comenta a ação com voz e corpo coletivos. Os folguedos brasileiros (bumba-meu-boi, reisado, mamulengo, pastoril) mostram cena em roda, com música, figuras e público que participa.</p><p>No app: as linguagens coro e cortejo, e o tema Cultura popular.</p><p class="ref">Tragédia grega; tradições populares de todo o país.</p></article>
+    <article><h3>A plateia também aprende</h3><p>Ver teatro é uma prática que se ensina: descrever o que se viu antes de julgar, perguntar como a cena produziu efeito, propor outra solução. Por isso a apreciação tem roteiro próprio e a rubrica avalia o processo, não o talento.</p><p>No app: Roda de apreciação e Rubrica, no Modo aula.</p><p class="ref">Flávio Desgranges, a pedagogia do espectador.</p></article>
+    <article><h3>BNCC no Ensino Médio</h3><p>O teatro entra na área de Linguagens. A habilidade EM13LGG603 pede que o estudante se expresse e atue em processos de criação autorais, individuais e coletivos, nas linguagens artísticas e nas interseções entre elas. Criar, mostrar e apreciar cenas curtas cumpre esse percurso.</p><p class="ref">Base Nacional Comum Curricular, etapa do Ensino Médio, competência específica 6 de Linguagens.</p></article>
+  </div>
+
+  <h3 class="sub">Glossário do palco</h3>
+  <dl class="glos" id="glos"></dl>
+
+  <h3 class="sub">Para ler</h3>
+  <ul class="refs">
+    <li>SPOLIN, Viola. <i>Improvisação para o teatro</i>. São Paulo: Perspectiva.</li>
+    <li>SPOLIN, Viola. <i>Jogos teatrais na sala de aula</i>. São Paulo: Perspectiva.</li>
+    <li>KOUDELA, Ingrid D. <i>Jogos teatrais</i>. São Paulo: Perspectiva.</li>
+    <li>JAPIASSU, Ricardo. <i>Metodologia do ensino de teatro</i>. Campinas: Papirus.</li>
+    <li>BOAL, Augusto. <i>Jogos para atores e não-atores</i>. Rio de Janeiro: Civilização Brasileira.</li>
+    <li>BOAL, Augusto. <i>Teatro do Oprimido e outras poéticas políticas</i>. Rio de Janeiro: Civilização Brasileira.</li>
+    <li>STANISLAVSKI, Constantin. <i>A preparação do ator</i>. Rio de Janeiro: Civilização Brasileira.</li>
+    <li>BRECHT, Bertolt. <i>Estudos sobre teatro</i>. Rio de Janeiro: Nova Fronteira.</li>
+    <li>DESGRANGES, Flávio. <i>A pedagogia do espectador</i>. São Paulo: Hucitec.</li>
+    <li>PAVIS, Patrice. <i>Dicionário de teatro</i>. São Paulo: Perspectiva.</li>
+    <li>BRASIL. <i>Base Nacional Comum Curricular</i>: Ensino Médio. Brasília: MEC, 2018.</li>
+  </ul>
+  <p class="mini">Os textos do app são escritos para ele; as obras acima são indicadas para leitura, não reproduzidas.</p>
+</section>
+</main>
+
+<style>
+footer{background:var(--vel);color:#f6dfe6;margin-top:30px}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px}
+</style>
+<footer><div class="wrap"><span>Marcação · cenas curtas para aulas de Teatro no Ensino Médio</span><span>Ideia e mediação: Reuel Gomes · reuel.aulas@gmail.com</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- acervo do sorteio (texto|temas: e escola, f família, t trabalho, c cidade, n natureza, p cultura popular, d tecnologia) ---------- */
+const QUEM=['uma estudante do 3º ano|e','o porteiro da escola|e t','uma professora substituta|e t','um aluno novo, vindo de outra cidade|e c','a merendeira|e t','a presidente do grêmio estudantil|e','uma jogadora de handebol|e','o inspetor do corredor|e t','uma avó que acabou de aprender a usar o celular|f d','um irmão mais velho|f','uma mãe que trabalha de madrugada|f t','um tio que conta histórias demais|f p','uma criança muito curiosa|f','um pai que nunca cozinhou|f','uma prima que voltou de longe|f','um entregador de aplicativo|t c d','uma vendedora de feira|t c p','uma motorista de ônibus|t c','um vigia noturno|t c','uma enfermeira de plantão|t','o dono da mercearia|t c','uma costureira com encomenda atrasada|t p','um pedreiro no primeiro dia de obra|t','um turista perdido|c','uma síndica de prédio|c','um candidato a vereador|c','um ambulante de picolé|c t','um pescador|n t','uma agricultora|n t','um guarda-parque|n t','uma cientista que estuda o rio|n','uma catadora de recicláveis|n c t','um vaqueiro|p n','uma rendeira|p t','um cordelista|p','uma cantora de forró|p','o Mateus do reisado|p','um mestre de capoeira|p','uma mamulengueira|p','um palhaço de circo|p t','uma youtuber em início de carreira|d','um influenciador que nunca sai de casa|d','uma programadora|d t','um robô de atendimento|d','um técnico de futebol de várzea|c p'];
+const REL=['que se conhecem desde pequenos','que acabaram de se conhecer','que estão brigados','que dependem uns dos outros','que disputam a mesma coisa','em que um manda e os outros obedecem','que guardam um segredo juntos','que se admiram em silêncio','que fingem ser o que não são'];
+const ONDE=['a fila da cantina|e','a sala da direção|e','o laboratório de ciências|e','a quadra, em dia de jogo decisivo|e','a biblioteca na hora de fechar|e','a festa junina da escola|e p','o pátio, no último dia de aula|e','a cozinha de casa, às seis da manhã|f','um almoço de domingo|f','um quarto dividido por três|f','uma mudança de casa|f','o quintal, no dia de lavar roupa|f n','a sala de espera do posto de saúde|c t','o ponto de ônibus, à noite|c','um elevador parado|c','uma loja de conserto de celular|c d t','a praça, debaixo de chuva|c n','um ônibus intermunicipal|c','a feira livre de sábado|c p t','uma casa de farinha|p t n','o terreiro de uma casa no interior|p f n','uma barraca de São João|p','o ensaio de uma quadrilha junina|p e','a roda de capoeira da praça|p c','a beira de um rio que está secando|n','uma trilha na mata|n','um barco de pesca|n t','a horta comunitária|n c','um estúdio de rádio comunitária|t c','uma oficina de costura|t p','o set de gravação de um vídeo|d','uma live com o sinal caindo|d','uma central de atendimento por telefone|t d','uma lan house|d c'];
+const OQUE=['montar uma barraca|t p','arrumar a mala às pressas|f','pintar uma faixa|e c','esconder um objeto|','consertar algo que quebrou|t','preparar uma comida|f p','ensaiar um discurso|e c','esperar alguém que não chega|','procurar algo perdido|','carregar algo muito pesado|t','organizar uma festa surpresa|f e','gravar um vídeo|d','dividir um lanche|e','limpar tudo antes que alguém chegue|f t','plantar mudas|n','enfeitar o lugar para uma festa|p','instalar um aparelho novo|d','vender um produto difícil|t c','ensinar alguém a fazer algo|e p','tirar uma foto de grupo|d f','dobrar e guardar roupas|f t','afinar um instrumento antes da apresentação|p'];
+const CONF=['alguém precisa ir embora, mas os outros não deixam','todos querem a mesma coisa e só existe uma','um segredo está prestes a ser descoberto','alguém mentiu e a mentira não para de crescer','o tempo está acabando','uma regra injusta precisa ser cumprida','alguém quer mudar e o grupo resiste','chega uma notícia que muda tudo','duas pessoas disputam quem manda','um objeto importante some','alguém precisa pedir desculpas e não consegue','um desconhecido pede ajuda','alguém precisa dizer não a quem ama','o combinado foi esquecido por todos'];
+const ESE=['e se faltasse energia de repente?','e se ninguém pudesse falar alto?','e se tudo estivesse sendo filmado?','e se fosse o último dia antes de uma grande mudança?','e se começasse a chover forte?','e se uma das personagens escondesse algo?','e se a cena se passasse trinta anos atrás?','e se a cena se passasse daqui a trinta anos?','e se a plateia fizesse parte da cena?','e se fizesse um calor insuportável?','e se alguém importante estivesse chegando?','e se tudo tivesse que acontecer em silêncio?'];
+const LING=[
+ {n:'Realista',d:'Ações verdadeiras, objetivo claro para cada personagem e uma quarta parede imaginária entre a cena e a plateia.',r:'Stanislavski',luz:'Luz geral, como a do lugar.',esp:'italiano'},
+ {n:'Épica, com narrador',d:'Um ator narra, interrompe e comenta; cartazes ou anúncios dividem a cena em partes. Mostrar, em vez de iludir.',r:'Brecht',luz:'Luz aberta, sem esconder a técnica.',esp:'italiano'},
+ {n:'Teatro-imagem',d:'A cena começa numa imagem congelada e termina noutra. O meio é a passagem de uma imagem à outra.',r:'Boal',luz:'Foco nas imagens congeladas.',esp:'semi'},
+ {n:'Teatro-fórum',d:'A cena mostra um problema e para no pior momento. Alguém da plateia entra no lugar de uma personagem e tenta outra saída.',r:'Boal',luz:'Luz geral; plateia iluminada também.',esp:'semi'},
+ {n:'Coro',d:'O grupo fala e se move junto e comenta a ação; uma voz se destaca do coro e volta para ele.',r:'tragédia grega',luz:'Coro na penumbra, solista no foco.',esp:'italiano'},
+ {n:'Máscara e tipos',d:'Personagens-tipo com corpo exagerado e um número cômico que se repete três vezes, cada vez maior.',r:'commedia dell\'arte',luz:'Luz chapada, cores fortes.',esp:'italiano'},
+ {n:'Sem palavras',d:'Tudo pelo corpo e por objetos imaginários. Sons só com a voz e o corpo, nenhuma palavra.',r:'pantomima; fisicalização em Spolin',luz:'Foco que acompanha a ação principal.',esp:'italiano'},
+ {n:'Cortejo de rua',d:'A cena chama o público, anda pelo espaço e termina em roda, com música feita pelo grupo.',r:'folguedos brasileiros',luz:'Luz do dia ou do pátio.',esp:'rua'},
+ {n:'Sombras e lanterna',d:'Luz de lanterna (do celular) e silhuetas num lençol ou na parede. O escuro também é cenário.',r:'teatro de sombras',luz:'Só lanternas; o resto no escuro.',esp:'italiano'},
+ {n:'Física, em três tempos',d:'Cada ação tem preparação, execução e parada bem marcadas, legíveis do fundo da sala.',r:'Meyerhold',luz:'Luz recortada, de lado.',esp:'arena'}];
+const REST=['um único objeto vira três coisas diferentes','a cena começa pelo final','uma personagem nunca fala','tudo em câmera lenta, menos um momento','só três falas na cena inteira','um ritmo feito com o corpo atravessa a cena','a plateia fica em volta (arena)','uma luz só: a lanterna do celular','cinco segundos de silêncio total','a mesma ação aparece três vezes, cada vez diferente','entradas e saídas por um lado só','uma personagem fala direto com a plateia','a cena inteira cabe em dois minutos','cada personagem usa um nível diferente: em pé, sentado, no chão','a última imagem é congelada por cinco segundos'];
+const CARTAS=[
+ {k:'quem',t:'Quem',d:'personagens e a relação entre elas',c:'--am',g:'Mostre quem é pelo jeito de andar e de usar as coisas, não pelo nome.'},
+ {k:'onde',t:'Onde',d:'o lugar, mostrado pelo uso',c:'--ci',g:'Não diga o nome do lugar: abra a porta, sente, pegue os objetos dele.'},
+ {k:'oque',t:'O quê',d:'a ação física que ocupa as mãos',c:'--ro',g:'A ação continua mesmo quando alguém fala. As mãos nunca ficam paradas.'},
+ {k:'conf',t:'Conflito',d:'o que alguém quer e o que impede',c:'--la',g:'Quem quer o quê? O que está em jogo se não conseguir?'},
+ {k:'ese',t:'E se…',d:'a circunstância que muda tudo',c:'--ve',g:'Como a circunstância muda o corpo, a voz e o ritmo de cada um?'},
+ {k:'ling',t:'Linguagem',d:'como encenar',c:'--li',g:'Escolham juntos onde fica a plateia e como a luz entra.'},
+ {k:'rest',t:'Desafio',d:'a restrição de encenação',c:'--am',g:'A restrição é motor, não castigo: procure a solução que surpreende.'}];
+const ANO={1:['quem','onde','oque','rest'],2:['quem','onde','oque','conf','ese','rest'],3:['quem','onde','oque','conf','ese','ling','rest']};
+const COR=['#ffd23f','#22c1d6','#ff5c8a','#8fd14f','#ff8c42','#b49cff','#f4eaeb'];
+const OBJ={cadeira:'Cadeira',banco:'Banco',mesa:'Mesa',caixa:'Caixa',porta:'Porta',escada:'Escada',tecido:'Tecido',cubo:'Cubo cênico'};
+const ESP={italiano:'Frontal (italiano)',semi:'Semiarena',arena:'Arena',corredor:'Corredor',rua:'Rua / roda'};
+const NIV=['em pé','sentado','no chão','no alto'];
+const GLOS=[['Proscênio','A parte do palco mais perto da plateia, à frente da cortina.'],['Coxia','Os lados do palco, fora da vista do público, de onde se entra e para onde se sai.'],['Rotunda','O pano de fundo, geralmente preto, que fecha o palco atrás.'],['Marcação','As posições e os deslocamentos combinados de cada ator, repetidos a cada ensaio.'],['Deixa','A fala ou ação que dá o sinal para outra coisa acontecer: uma fala, uma luz, um som.'],['Rubrica','A indicação, no texto, do que não é fala: ação, tom, entrada, pausa.'],['Quarta parede','A parede imaginária entre a cena e a plateia, que a cena realista finge não ver.'],['Abrir para a plateia','Virar o corpo em três quartos, sem dar as costas ao público.'],['Mascarar','Ficar na frente de outro ator e escondê-lo da plateia.'],['Cruzar','Atravessar o palco de um lado para o outro, passando por um colega.'],['Nível','A altura do corpo no espaço: em pé, sentado, no chão, no alto.'],['Foco','A luz que recorta uma área; também aquilo para onde a plateia deve olhar.'],['Blackout','O escuro total, de uma vez.'],['Contrarregra','Quem cuida dos objetos de cena e das trocas durante a apresentação.'],['Canovaccio','O roteiro de ações da commedia dell\'arte, sem falas escritas.'],['Fisicalização','Mostrar pelo corpo e pela relação com objetos o que não se diz.']];
+document.getElementById('glos').innerHTML=GLOS.map(g=>'<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>').join('');
+
+const pool=(arr,tema)=>{const all=arr.map(s=>s.split('|')),f=tema?all.filter(x=>(x[1]||'').split(' ').includes(tema)):all;return (f.length>=3?f:all).map(x=>x[0]);};
+const curto=t=>{const w=t.replace(/^(uma|um|o|a|os|as)\s+/i,'').split(/[\s,]+/)[0];return w.charAt(0).toUpperCase()+w.slice(1);};
+const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):'';
+
+function sorteia(k,tema,n){
+  if(k==='quem'){const p=pool(QUEM,tema).slice(),l=[];while(l.length<n&&p.length)l.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);return{l,rel:rnd(REL)};}
+  if(k==='onde')return rnd(pool(ONDE,tema));
+  if(k==='oque')return rnd(pool(OQUE,tema));
+  if(k==='conf')return rnd(CONF);
+  if(k==='ese')return rnd(ESE);
+  if(k==='ling')return Math.floor(Math.random()*LING.length);
+  if(k==='rest')return rnd(REST);
+}
+function texto(k,v){
+  if(k==='quem')return esc(v.l.map(cap).join('; '))+'<small>'+esc(v.rel)+'</small>';
+  if(k==='ling'){const L=LING[v];return esc(L.n)+'<small>'+esc(L.d)+'</small>';}
+  return esc(cap(v));
+}
+const lista=a=>a.join(', ').replace(/, ([^,]*)$/,' e $1');
+const emL=o=>{const m=o.match(/^(o|a|os|as|um|uma) (.*)$/);return m?({o:'no',a:'na',os:'nos',as:'nas',um:'num',uma:'numa'}[m[1]])+' '+m[2]:'em '+o;};
+function frase(c,ano){
+  const V=ANO[ano||3];let f=cap(lista(c.quem.l))+', '+c.quem.rel+', '+emL(c.onde)+', tentam '+c.oque+'.';
+  if(V.includes('conf'))f+=' Mas '+c.conf+'.';
+  if(V.includes('ese'))f+=' E '+c.ese.replace(/^e /,'');
+  if(V.includes('ling'))f+=' Encenação '+LING[c.ling].n.toLowerCase()+'.';
+  f+=' Desafio: '+c.rest+'.';return f;
+}
+
+/* ---------- estado ---------- */
+function cenaExemplo(){
+  const a1={id:uid(),k:'ator',nome:'Estudante',cor:COR[0],desc:'uma estudante do 3º ano',quer:'entrar na cantina antes do recreio',gesto:'olha o relógio o tempo todo'},a2={id:uid(),k:'ator',nome:'Porteiro',cor:COR[1],desc:'o porteiro da escola',quer:'que ninguém saia da linha',gesto:'mexe no molho de chaves'},a3={id:uid(),k:'ator',nome:'Merendeira',cor:COR[2],desc:'a merendeira',quer:'terminar o trabalho em paz',gesto:'enxuga as mãos no avental'};
+  const o1={id:uid(),k:'obj',tipo:'mesa',nome:'Balcão'},o2={id:uid(),k:'obj',tipo:'caixa',nome:'Caixa de frutas'},l1={id:uid(),k:'luz',nome:'Foco 1'};
+  const P=(x,y,r,n)=>({x,y,r:r||0,n:n||0});
+  return{titulo:'A chave da cantina',espaco:'italiano',luz:false,ling:1,desafio:'cinco segundos de silêncio total',
+    itens:[a1,a2,a3,o1,o2,l1],
+    quadros:[
+      {n:'Início',txt:'A merendeira arruma o balcão; a estudante chega correndo.',fala:'MERENDEIRA: Fechado! Volta no recreio.',deixa:'Luz geral acende.',seg:30,p:{[a3.id]:P(.5,.35),[o1.id]:P(.5,.25),[o2.id]:P(.2,.3),[a1.id]:P(.88,.72,-45),[l1.id]:P(.5,.4)}},
+      {n:'Conflito',txt:'A chave some. O porteiro entra e todos procuram.',fala:'PORTEIRO: (para a plateia) Sempre eu.',deixa:'Sinal da escola, feito com a voz.',seg:45,p:{[a3.id]:P(.35,.4,45),[o1.id]:P(.5,.25),[o2.id]:P(.2,.3),[a1.id]:P(.62,.55,0,2),[a2.id]:P(.85,.8,0),[l1.id]:P(.5,.4)}},
+      {n:'Virada',txt:'A estudante acha a chave dentro da caixa de frutas e hesita.',fala:'(silêncio de cinco segundos)',deixa:'Luz fecha num foco sobre ela.',seg:25,p:{[a3.id]:P(.6,.3,180),[o1.id]:P(.5,.25),[o2.id]:P(.2,.3),[a1.id]:P(.24,.45,0,2),[a2.id]:P(.75,.5,90),[l1.id]:P(.22,.42)}}],
+    atual:0,
+    rot:{inicio:'Antes do recreio, na cantina da escola.',conf:'A estudante quer entrar antes da hora; a chave sumiu.',virada:'Ela acha a chave e pode ficar com ela.',fim:''},
+    el:{espaco:'Frontal; a fila da cantina vem da plateia.',corpo:'',figurino:'Avental, crachá do porteiro.',luz:'Um foco no balcão; no fim, só na estudante.',som:'Sinal da escola feito com a voz.',objeto:'A caixa de frutas esconde a chave.'}};
+}
+const S0=ls.get('marcacao.v1');
+const novoS=()=>({tema:'e',n:3,ano:3,lock:{},c:{quem:{l:['uma estudante do 3º ano','o porteiro da escola','a merendeira'],rel:'que guardam um segredo juntos'},onde:'a fila da cantina',oque:'esconder um objeto',conf:'um objeto importante some',ese:'e se ninguém pudesse falar alto?',ling:1,rest:'cinco segundos de silêncio total'},cena:cenaExemplo(),aula:{et:[['Aquecimento',5],['Sorteio e combinados',3],['Criação em grupo',12],['Ensaio',6],['Mostra das cenas',14],['Roda de apreciação',8]],i:0,rest:300,som:true},grupos:[],exemplo:true});
+let S=S0&&S0.cena?S0:novoS();
+/* completa o que versões anteriores não guardavam */
+if(!S.ano)S.ano=3;if(!S.aula)S.aula=novoS().aula;if(S.aula.som==null)S.aula.som=true;if(!S.grupos)S.grupos=[];
+function arruma(c){c.quadros.forEach(q=>{if(q.seg==null)q.seg=30;if(q.deixa==null)q.deixa='';if(!q.n)q.n='Quadro';});c.rot=c.rot||{};c.el=c.el||{};c.itens.forEach(i=>{if(i.k==='ator'){i.quer=i.quer||'';i.gesto=i.gesto||'';i.fig=i.fig||'';}});if(c.ling===undefined)c.ling=1;c.doc=c.doc||{grupo:'',turma:'',data:new Date().toLocaleDateString('pt-BR'),prof:'',queria:'',descob:'',muda:''};return c;}
+arruma(S.cena);
+if(!S.cena.origem&&S.exemplo){S.cena.origem=clone(S.c);S.cena.ano=S.ano;}
+let salvarT=0;
+const guarda=()=>{clearTimeout(salvarT);salvarT=setTimeout(()=>ls.set('marcacao.v1',S),300);};
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+
+/* ---------- ponto de partida ---------- */
+let prevC=null;
+function rCartas(){
+  $('#exMarca').hidden=!S.exemplo;
+  $('#tema').value=S.tema||'';$('#npes').value=String(S.n);$('#ano').value=String(S.ano);
+  $('#desfaz').disabled=!prevC;
+  const V=ANO[S.ano];
+  $('#cartas').innerHTML=CARTAS.filter(c=>V.includes(c.k)).map(c=>{const pr=!!S.lock[c.k];return '<div class="carta'+(pr?' preso':'')+'"><span class="fita" style="background:var('+c.c+')"></span><h3>'+c.t+'</h3><p class="d">'+c.d+'</p><div class="v">'+texto(c.k,S.c[c.k])+'</div><p class="g">'+c.g+'</p><div class="acoes"><button class="btn peq trava" type="button" data-trava="'+c.k+'" aria-pressed="'+pr+'">'+(pr?'Travada':'Travar')+'</button><button class="btn peq" type="button" data-de-novo="'+c.k+'"'+(pr?' disabled':'')+'>Sortear esta</button></div></div>';}).join('');
+  $('#frase').textContent=frase(S.c,S.ano);
+  const L=LING[S.c.ling];
+  $('#lingDica').textContent=V.includes('ling')?'Linguagem '+L.n+': '+L.d+' Referência: '+L.r+'.':'No 1º e no 2º ano a linguagem fica livre: o grupo escolhe como mostrar.';
+}
+const guardaPrev=()=>{prevC=clone(S.c);};
+$('#cartas').addEventListener('click',e=>{
+  const t=e.target.closest('[data-trava]'),d=e.target.closest('[data-de-novo]');
+  if(t){const k=t.dataset.trava;S.lock[k]=!S.lock[k];}
+  else if(d){guardaPrev();const k=d.dataset.deNovo;S.c[k]=sorteia(k,S.tema,S.n);}
+  else return;
+  rCartas();guarda();
+});
+$('#sortTudo').onclick=()=>{guardaPrev();CARTAS.forEach(c=>{if(!S.lock[c.k])S.c[c.k]=sorteia(c.k,S.tema,S.n);});rCartas();guarda();};
+$('#desfaz').onclick=()=>{if(!prevC)return;const a=S.c;S.c=prevC;prevC=a;rCartas();guarda();};
+$('#tema').onchange=e=>{S.tema=e.target.value;guarda();};
+$('#ano').onchange=e=>{S.ano=+e.target.value;rCartas();guarda();};
+$('#npes').onchange=e=>{S.n=+e.target.value;if(!S.lock.quem){guardaPrev();S.c.quem=sorteia('quem',S.tema,S.n);}rCartas();guarda();};
+
+function cenaDe(c,ano){
+  const V=ANO[ano||3];
+  const atores=c.quem.l.map((t,i)=>({id:uid(),k:'ator',nome:curto(t),cor:COR[i%COR.length],desc:t,quer:'',gesto:'',fig:''}));
+  const temObj=/objeto/.test(c.rest);
+  const obj={id:uid(),k:'obj',tipo:temObj?'caixa':'cadeira',nome:temObj?'O objeto':'Cadeira'};
+  const itens=atores.concat([obj]);
+  const n=atores.length,pIni={},pMeio={},pFim={};
+  atores.forEach((a,i)=>{const x=(i+1)/(n+1);pIni[a.id]={x,y:.4+(i%2)*.18,r:0,n:0};pMeio[a.id]={x:.5+(x-.5)*.7,y:.62-(i%2)*.3,r:i%2?60:-60,n:i===0?1:0};pFim[a.id]={x:.5+(x-.5)*1.1,y:.74,r:0,n:0};});
+  [pIni,pMeio,pFim].forEach(p=>p[obj.id]={x:.5,y:.25,r:0});
+  const L=V.includes('ling')?LING[c.ling]:null;
+  const esp=/arena/.test(c.rest)?'arena':(L?L.esp:'italiano');
+  return arruma({titulo:cap(c.oque),espaco:esp,luz:false,ling:L?c.ling:null,itens,desafio:c.rest,origem:clone(c),ano:ano||3,
+    quadros:[{n:'Início',txt:'Quem, onde e o quê ficam claros pela ação.',fala:'',deixa:'',seg:30,p:pIni},{n:V.includes('conf')?'Conflito':'Meio',txt:V.includes('conf')?cap(c.conf)+'.':'',fala:'',deixa:'',seg:40,p:pMeio},{n:'Fim',txt:'',fala:'',deixa:'',seg:30,p:pFim}],atual:0,
+    rot:{inicio:cap(lista(c.quem.l))+' ('+c.quem.rel+') '+emL(c.onde)+', '+c.oque+'.',conf:V.includes('conf')?cap(c.conf)+'.':'',virada:V.includes('ese')?cap(c.ese):'',fim:''},
+    el:{espaco:ESP[esp]+'.',corpo:'',figurino:'',luz:/lanterna/.test(c.rest)?'Uma lanterna de celular.':(L?L.luz:''),som:'',objeto:''}});
+}
+function abreCena(c){S.cena=arruma(c);S.exemplo=false;sel=null;hist=[];fut=[];guarda();location.hash='palco';}
+$('#paraPalco').onclick=()=>abreCena(cenaDe(S.c,S.ano));
+
+/* ---------- palco ---------- */
+const svg=$('#svg');
+const ST={x:90,y:40,w:820,h:470};
+let sel=null,anim=null,arr=null,K=1,hist=[],fut=[];
+const C=()=>S.cena,Q=()=>C().quadros[C().atual];
+const item=id=>C().itens.find(i=>i.id===id);
+const px=p=>({x:ST.x+p.x*ST.w,y:ST.y+p.y*ST.h});
+function snap(){hist.push(JSON.stringify(C()));if(hist.length>50)hist.shift();fut=[];botoesHist();}
+function botoesHist(){$('#desf').disabled=!hist.length;$('#refz').disabled=!fut.length;}
+$('#desf').onclick=()=>{if(!hist.length)return;fut.push(JSON.stringify(C()));S.cena=JSON.parse(hist.pop());sel=null;rPalco();guarda();};
+$('#refz').onclick=()=>{if(!fut.length)return;hist.push(JSON.stringify(C()));S.cena=JSON.parse(fut.pop());sel=null;rPalco();guarda();};
+
+function plateia(esp){
+  const seat=(x,y,r)=>'<rect x="'+(x-13)+'" y="'+(y-9)+'" width="26" height="18" rx="5" fill="#4a3d3a" transform="rotate('+(r||0)+' '+x+' '+y+')"/>';
+  let s='';
+  const fila=(y,n,x0,x1)=>{for(let i=0;i<n;i++)s+=seat(x0+(x1-x0)*i/(n-1),y);};
+  const col=(x,n,y0,y1,r)=>{for(let i=0;i<n;i++)s+=seat(x,y0+(y1-y0)*i/(n-1),r);};
+  if(esp!=='rua'){fila(560,18,150,850);fila(600,18,140,860);}
+  if(esp==='semi'||esp==='arena'){col(45,9,110,500,90);col(955,9,110,500,90);}
+  if(esp==='arena'||esp==='corredor')fila(14,18,150,850);
+  if(esp==='rua'){for(let i=0;i<26;i++){const a=Math.PI*(.15+1.7*i/25),x=500+440*Math.cos(a),y=275+300*Math.sin(a);if(y<640)s+=seat(x,y,a*180/Math.PI+90);}}
+  s+='<text x="500" y="652" text-anchor="middle" fill="#a8928f" font-size="'+(22*K)+'" font-family="Atkinson Hyperlegible,sans-serif">'+(esp==='rua'?'público em roda':'plateia')+'</text>';
+  return s;
+}
+function grade(esp){
+  let s='';
+  for(let i=1;i<3;i++)s+='<line x1="'+(ST.x+ST.w*i/3)+'" y1="'+ST.y+'" x2="'+(ST.x+ST.w*i/3)+'" y2="'+(ST.y+ST.h)+'" stroke="#4d4240" stroke-dasharray="6 10"/><line x1="'+ST.x+'" y1="'+(ST.y+ST.h*i/3)+'" x2="'+(ST.x+ST.w)+'" y2="'+(ST.y+ST.h*i/3)+'" stroke="#4d4240" stroke-dasharray="6 10"/>';
+  if((esp==='italiano'||esp==='semi')&&K===1){
+    const L=[['fundo dir.','fundo centro','fundo esq.'],['centro dir.','centro','centro esq.'],['frente dir.','frente centro','frente esq.']];
+    L.forEach((r,j)=>r.forEach((t,i)=>{s+='<text x="'+(ST.x+ST.w*(i+.5)/3)+'" y="'+(ST.y+ST.h*j/3+28)+'" text-anchor="middle" fill="#6f625f" font-size="19" font-family="Atkinson Hyperlegible,sans-serif">'+t+'</text>';}));
+  }
+  if(esp==='italiano'||esp==='semi')s+='<line x1="'+ST.x+'" y1="'+(ST.y+ST.h)+'" x2="'+(ST.x+ST.w)+'" y2="'+(ST.y+ST.h)+'" stroke="#8a2342" stroke-width="8"/>';
+  return s;
+}
+function objSVG(it,P){
+  const t=it.tipo,D={mesa:[150,80],banco:[130,40],porta:[110,16],escada:[100,90],tecido:[140,50],cubo:[70,70]},wh=D[t]||[66,66],w=wh[0],h=wh[1];
+  let g='<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="8" fill="#8a7462" stroke="#c9ad8f" stroke-width="3"/>';
+  if(t==='cadeira')g+='<rect x="'+(-w/2)+'" y="'+(-h/2-14)+'" width="'+w+'" height="12" rx="4" fill="#c9ad8f"/>';
+  if(t==='caixa')g+='<path d="M-33 -33L33 33M33 -33L-33 33" stroke="#c9ad8f" stroke-width="3"/>';
+  if(t==='cubo')g='<rect x="-35" y="-35" width="70" height="70" rx="4" fill="#1d1416" stroke="#c9ad8f" stroke-width="3"/><path d="M-35 -35L-20 -50H50V20L35 35M35 -35L50 -50" fill="none" stroke="#c9ad8f" stroke-width="3"/>';
+  if(t==='escada')g+=[0,1,2].map(i=>'<line x1="-50" x2="50" y1="'+(-30+i*30)+'" y2="'+(-30+i*30)+'" stroke="#c9ad8f" stroke-width="3"/>').join('');
+  if(t==='tecido')g='<path d="M-70 -10Q-35 -35 0 -10T70 -10V20Q35 -5 0 20T-70 20Z" fill="#b24a6a" stroke="#e48aa5" stroke-width="3"/>';
+  if(t==='porta')g+='<path d="M-55 8A110 110 0 0 1 55 -100" fill="none" stroke="#c9ad8f" stroke-width="2" stroke-dasharray="6 6"/>';
+  return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+') scale('+K+') rotate('+(P.r||0)+')" style="cursor:grab">'+g+'<text y="'+(h/2+26)+'" text-anchor="middle" fill="#e9dcd5" font-size="20" font-family="Atkinson Hyperlegible,sans-serif" transform="rotate('+(-(P.r||0))+')">'+esc(it.nome)+'</text>'+(sel===it.id?'<rect x="'+(-w/2-10)+'" y="'+(-h/2-22)+'" width="'+(w+20)+'" height="'+(h+32)+'" rx="12" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
+}
+function atorSVG(it,P,mal){
+  const r=P.r||0,n=P.n||0,R=n===2?26:n===1?29:32;
+  return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+') scale('+K+')" style="cursor:grab">'+
+   '<g opacity=".9"><rect x="-26" y="34" width="52" height="9" fill="'+it.cor+'"/><rect x="-4.5" y="34" width="9" height="26" fill="'+it.cor+'"/></g>'+
+   (n===3?'<rect x="-40" y="-40" width="80" height="80" rx="6" fill="none" stroke="#c9ad8f" stroke-width="3" stroke-dasharray="4 4"/>':'')+
+   '<g transform="rotate('+r+')"><path d="M-14 '+(R-6)+'L0 '+(R+18)+'L14 '+(R-6)+'Z" fill="'+it.cor+'"/></g>'+
+   '<circle r="'+R+'" fill="'+it.cor+'" stroke="'+(mal?'#ff8c42':'#1d1416')+'" stroke-width="'+(mal?6:3)+'"/>'+
+   '<text y="10" text-anchor="middle" font-size="30" font-weight="700" fill="#1d1416" font-family="Atkinson Hyperlegible,sans-serif">'+esc((it.nome||'?').charAt(0).toUpperCase())+'</text>'+
+   '<text y="-44" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" paint-order="stroke" stroke="#26201f" stroke-width="5">'+esc(it.nome)+(n?' · '+NIV[n]:'')+'</text>'+
+   (sel===it.id?'<circle r="44" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
+}
+function luzSVG(it,P){
+  return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+')" style="cursor:grab"><circle r="120" fill="url(#gLuz'+SX+')" stroke="#ffd23f" stroke-width="2" stroke-dasharray="8 8"/><circle r="'+(16*K)+'" fill="#ffd23f"/><text y="-130" text-anchor="middle" fill="#ffd23f" font-size="'+(19*K)+'" font-family="Atkinson Hyperlegible,sans-serif">'+esc(it.nome)+'</text>'+(sel===it.id?'<circle r="128" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
+}
+/* lê a marcação como a plateia veria */
+const angulo=r=>{r=((r%360)+540)%360-180;return r;};
+function leitura(q,qi){
+  const c=C(),fr=c.espaco==='italiano'||c.espaco==='semi',at=c.itens.filter(i=>i.k==='ator'&&q.p[i.id]),D=[],mal={};
+  if(!at.length)return{D:[['ok','Ninguém em cena neste quadro. É um palco vazio de propósito?']],mal};
+  if(fr)at.forEach(a=>{if(Math.abs(angulo(q.p[a.id].r||0))>110){D.push(['alerta',a.nome+' está de costas para a plateia. Se não for escolha, abra o corpo em três quartos.']);mal[a.id]=1;}});
+  if(fr)at.forEach(a=>at.forEach(b=>{if(a===b)return;const pa=q.p[a.id],pb=q.p[b.id];if(Math.abs(pa.x-pb.x)<.07&&pb.y-pa.y>.05&&(pb.n||0)<=(pa.n||0)+0&&(pb.n||0)!==2){D.push(['alerta',a.nome+' fica encoberto por '+b.nome+'. Desloque um dos dois para o lado.']);mal[a.id]=1;}}));
+  if(at.length>=3){const ys=at.map(a=>q.p[a.id].y),m=ys.reduce((s,v)=>s+v,0)/ys.length;if(ys.every(y=>Math.abs(y-m)<.05))D.push(['alerta','Todos na mesma linha, como numa fila. Varie a profundidade: fundo, centro, frente.']);}
+  if(at.length>=2){const xs=at.map(a=>q.p[a.id].x);if(xs.every(x=>x<.42)||xs.every(x=>x>.58))D.push(['alerta','A cena está toda de um lado e o outro ficou vazio. Se for escolha, que o vazio signifique algo.']);
+    if(fr&&at.every(a=>q.p[a.id].y<.34))D.push(['alerta','Todos no fundo do palco. Num momento importante, aproximem-se da plateia.']);
+    if(at.every(a=>(q.p[a.id].n||0)===(q.p[at[0].id].n||0)))D.push(['dica','Todos no mesmo nível ('+NIV[q.p[at[0].id].n||0]+'). Sentar, deitar ou subir num cubo dá relevo à imagem.']);}
+  if(qi>0){const ant=c.quadros[qi-1];const mov=at.filter(a=>ant.p[a.id]&&(Math.abs(ant.p[a.id].x-q.p[a.id].x)+Math.abs(ant.p[a.id].y-q.p[a.id].y))>.02).length;if(!mov&&at.every(a=>ant.p[a.id]))D.push(['dica','Ninguém se deslocou desde o quadro anterior. A mudança vem do corpo, da luz ou da fala?']);}
+  if(!D.some(d=>d[0]==='alerta'))D.unshift(['ok','Marcação legível: todos visíveis e o espaço ocupado.']);
+  return{D,mal};
+}
+let SX='';
+function planta(P,qi,sx){
+  const c=C(),q=c.quadros[qi],pos=P||q.p;SX=sx||'';
+  const mal=P?{}:leitura(q,qi).mal;
+  let s='<defs><radialGradient id="gLuz'+SX+'"><stop offset="0" stop-color="#fff3b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient><radialGradient id="gMask'+SX+'"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><marker id="seta'+SX+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e9dcd5"/></marker></defs>';
+  s+='<rect width="1000" height="680" fill="#26201f"/>'+plateia(c.espaco);
+  s+='<rect x="'+ST.x+'" y="'+ST.y+'" width="'+ST.w+'" height="'+ST.h+'" rx="'+(c.espaco==='rua'?200:6)+'" fill="#2f2826" stroke="#4d4240" stroke-width="2"/>';
+  s+=grade(c.espaco);
+  if(!P&&qi>0){const ant=c.quadros[qi-1];c.itens.forEach(it=>{if(it.k!=='ator')return;const a=ant.p[it.id],b=pos[it.id];if(a&&b&&(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>.02)){const A=px(a),B=px(b);s+='<circle cx="'+A.x+'" cy="'+A.y+'" r="10" fill="none" stroke="'+it.cor+'" stroke-width="3" opacity=".7"/><line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="'+it.cor+'" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#seta'+SX+')" opacity=".85"/>';}});}
+  const on=c.itens.filter(it=>pos[it.id]);
+  on.filter(i=>i.k==='luz').forEach(it=>s+=luzSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
+  on.filter(i=>i.k==='obj').forEach(it=>s+=objSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
+  if(c.luz)s+='<mask id="mLuz'+SX+'"><rect width="1000" height="680" fill="#fff"/>'+on.filter(i=>i.k==='luz').map(it=>{const p=px(pos[it.id]);return '<circle cx="'+p.x+'" cy="'+p.y+'" r="150" fill="url(#gMask'+SX+')"/>';}).join('')+'</mask><rect width="1000" height="680" fill="#000" opacity=".78" mask="url(#mLuz'+SX+')" pointer-events="none"/>';
+  on.filter(i=>i.k==='ator').forEach(it=>s+=atorSVG(it,Object.assign({},pos[it.id],px(pos[it.id])),mal[it.id]));
+  return s;
+}
+function desenha(P){K=svg.clientWidth&&svg.clientWidth<560?1.6:1;svg.innerHTML=planta(P,C().atual,'');}
+function rDicas(){const L=leitura(Q(),C().atual).D;$('#dicas').innerHTML=L.map(d=>'<li class="'+d[0]+'">'+esc(d[1])+'</li>').join('');}
+function rPalco(){
+  const c=C();
+  if(c.atual>=c.quadros.length)c.atual=c.quadros.length-1;
+  $('#palcoTitulo').textContent=c.titulo||'Palco';
+  desenha();rDicas();botoesHist();
+  $('#quadros').innerHTML=c.quadros.map((q,i)=>'<button type="button" data-q="'+i+'" aria-current="'+(i===c.atual)+'">'+(i+1)+'. '+esc(q.n||'Quadro')+'<small>'+esc(q.txt||'sem descrição')+'</small></button>').join('');
+  const q=Q();
+  $('#qNome').value=q.n||'';$('#qTxt').value=q.txt||'';$('#qFala').value=q.fala||'';
+  $('#espacos').innerHTML=Object.keys(ESP).map(k=>'<button type="button" data-esp="'+k+'" aria-pressed="'+(c.espaco===k)+'">'+ESP[k]+'</button>').join('');
+  $('#luzBtn').setAttribute('aria-pressed',String(!!c.luz));
+  const fora=c.itens.filter(it=>!q.p[it.id]);
+  $('#coxia').innerHTML=fora.length?fora.map(it=>'<button class="chip" type="button" data-entra="'+it.id+'"><i style="background:'+(it.k==='ator'?it.cor:it.k==='luz'?'#ffd23f':'#8a7462')+'"></i>'+esc(it.nome)+' · entra</button>').join(''):'<span class="mini">Todos em cena.</span>';
+  rSel();
+}
+function rSel(){
+  const box=$('#sel'),it=sel&&item(sel);
+  if(!it||!Q().p[it.id]){box.hidden=true;return;}
+  box.hidden=false;
+  const p=Q().p[it.id],tipo=it.k==='ator'?'Ator':it.k==='luz'?'Foco de luz':OBJ[it.tipo];
+  box.innerHTML='<label class="f">'+tipo+' · nome <input type="text" id="selNome" value="'+esc(it.nome)+'"></label>'+
+   (it.k==='ator'?'<div class="cores" role="group" aria-label="Cor da fita">'+COR.map(c=>'<button type="button" data-cor="'+c+'" style="background:'+c+'" aria-label="Cor da fita '+c+'" aria-pressed="'+(it.cor===c)+'"></button>').join('')+'</div><div><p class="f" style="margin:0 0 6px">Nível neste quadro</p><div class="seg">'+NIV.map((v,i)=>'<button type="button" data-niv="'+i+'" aria-pressed="'+((p.n||0)===i)+'">'+v+'</button>').join('')+'</div></div>':'')+
+   (it.k!=='luz'?'<div class="linha"><button class="btn peq" type="button" data-gira="-45">↺ Girar</button><button class="btn peq" type="button" data-gira="45">Girar ↻</button><button class="btn peq" type="button" data-gira="0">De frente para a plateia</button></div>':'')+
+   '<div class="linha"><button class="btn peq" type="button" id="selCoxia">Sai para a coxia</button><button class="btn peq" type="button" id="selDel">Apagar da cena toda</button></div>';
+}
+let nomeT=0;
+$('#sel').addEventListener('input',e=>{if(e.target.id==='selNome'){if(!nomeT)snap();clearTimeout(nomeT);nomeT=setTimeout(()=>nomeT=0,1200);item(sel).nome=e.target.value;desenha();guarda();}});
+$('#sel').addEventListener('click',e=>{
+  const it=item(sel);if(!it)return;
+  const cor=e.target.closest('[data-cor]'),g=e.target.closest('[data-gira]'),nv=e.target.closest('[data-niv]'),p=Q().p[it.id];
+  if(cor){snap();it.cor=cor.dataset.cor;}
+  else if(g){snap();const v=+g.dataset.gira;p.r=v===0?0:((p.r||0)+v)%360;}
+  else if(nv){snap();p.n=+nv.dataset.niv;}
+  else if(e.target.id==='selCoxia'){snap();delete Q().p[it.id];sel=null;}
+  else if(e.target.id==='selDel'){snap();C().itens=C().itens.filter(x=>x!==it);C().quadros.forEach(q=>delete q.p[it.id]);sel=null;}
+  else return;
+  rPalco();guarda();
+});
+function pontoSVG(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+svg.addEventListener('pointerdown',e=>{
+  if(anim)return;
+  const g=e.target.closest('.tk');
+  if(!g){if(sel){sel=null;rPalco();}return;}
+  const id=g.dataset.id,p=Q().p[id],m=pontoSVG(e),P=px(p);
+  arr={id,dx:m.x-P.x,dy:m.y-P.y,moved:false,antes:JSON.stringify(C())};
+  if(sel!==id){sel=id;rSel();}
+  svg.setPointerCapture(e.pointerId);e.preventDefault();
+});
+svg.addEventListener('pointermove',e=>{
+  if(!arr)return;
+  const m=pontoSVG(e),p=Q().p[arr.id];
+  p.x=Math.max(-.08,Math.min(1.08,(m.x-arr.dx-ST.x)/ST.w));p.y=Math.max(-.05,Math.min(1.25,(m.y-arr.dy-ST.y)/ST.h));
+  if(!arr.moved){hist.push(arr.antes);if(hist.length>50)hist.shift();fut=[];}
+  arr.moved=true;desenha();
+});
+const solta=()=>{if(!arr)return;arr=null;rPalco();guarda();};
+svg.addEventListener('pointerup',solta);svg.addEventListener('pointercancel',solta);
+svg.addEventListener('keydown',e=>{
+  const M={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];
+  if(!M||!sel||!Q().p[sel])return;
+  e.preventDefault();snap();const p=Q().p[sel];p.x=Math.max(-.08,Math.min(1.08,p.x+M[0]));p.y=Math.max(-.05,Math.min(1.25,p.y+M[1]));desenha();rDicas();guarda();
+});
+
+$('#quadros').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;C().atual=+b.dataset.q;sel=null;rPalco();guarda();});
+$('#qAnt').onclick=()=>{if(C().atual>0){C().atual--;rPalco();guarda();}};
+$('#qProx').onclick=()=>{if(C().atual<C().quadros.length-1){C().atual++;rPalco();guarda();}};
+$('#qNovo').onclick=()=>{snap();const c=C(),q=Q();c.quadros.splice(c.atual+1,0,{n:'Quadro '+(c.atual+2),txt:'',fala:'',deixa:'',seg:30,p:clone(q.p)});c.atual++;rPalco();guarda();};
+$('#qDel').onclick=()=>{const c=C();if(c.quadros.length<2)return;snap();c.quadros.splice(c.atual,1);c.atual=Math.max(0,c.atual-1);rPalco();guarda();};
+$('#qNome').oninput=e=>{Q().n=e.target.value;guarda();};
+$('#qTxt').oninput=e=>{Q().txt=e.target.value;guarda();};
+$('#qFala').oninput=e=>{Q().fala=e.target.value;guarda();};
+['#qNome','#qTxt','#qFala'].forEach(s=>$(s).addEventListener('change',()=>rPalco()));
+$('#espacos').addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(!b)return;snap();C().espaco=b.dataset.esp;rPalco();guarda();});
+$('#luzBtn').onclick=()=>{C().luz=!C().luz;rPalco();guarda();};
+$('#coxia').addEventListener('click',e=>{const b=e.target.closest('[data-entra]');if(!b)return;snap();Q().p[b.dataset.entra]={x:.5,y:.62,r:0,n:0};sel=b.dataset.entra;rPalco();guarda();});
+$('#addObjTipo').innerHTML=Object.keys(OBJ).map(k=>'<option value="'+k+'">'+OBJ[k]+'</option>').join('');
+const novo=it=>{snap();C().itens.push(it);Q().p[it.id]={x:.5,y:.5,r:0,n:0};sel=it.id;rPalco();guarda();};
+$('#addAtor').onclick=()=>{const n=C().itens.filter(i=>i.k==='ator').length;novo({id:uid(),k:'ator',nome:'Ator '+(n+1),cor:COR[n%COR.length],desc:'',quer:'',gesto:'',fig:''});};
+$('#addObj').onclick=()=>{const t=$('#addObjTipo').value;novo({id:uid(),k:'obj',tipo:t,nome:OBJ[t]});};
+$('#addLuz').onclick=()=>{const n=C().itens.filter(i=>i.k==='luz').length;novo({id:uid(),k:'luz',nome:'Foco '+(n+1)});};
+const tela=el=>{try{if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen().catch(()=>{});}catch(e){}};
+$('#cheia').onclick=()=>tela($('#planta'));
+document.addEventListener('fullscreenchange',()=>{if(document.querySelector('#palco:not([hidden])'))setTimeout(()=>desenha(),60);});
+
+/* passar a cena: anima a marcação de quadro em quadro */
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paraAnim=()=>{anim=null;$('#qPlay').textContent='Passar a cena';$('#legPalco').hidden=true;};
+$('#qPlay').onclick=()=>{
+  const c=C();if(anim){paraAnim();rPalco();return;}
+  sel=null;$('#qPlay').textContent='Parar';
+  const leg=$('#legPalco');let i=0,t0=performance.now();const DUR=reduz?10:1400,PAUSA=2000;
+  anim={};
+  const mostra=k=>{const q=c.quadros[k];leg.hidden=false;leg.textContent=(k+1)+'. '+(q.n?q.n+': ':'')+(q.txt||'')+(q.fala?' — '+q.fala:'')+(q.deixa?' [deixa: '+q.deixa+']':'');};
+  c.atual=0;desenha(c.quadros[0].p);mostra(0);
+  const passo=now=>{
+    if(!anim)return;
+    const el=now-t0;
+    if(i>=c.quadros.length-1){if(el>PAUSA){paraAnim();c.atual=c.quadros.length-1;rPalco();}else requestAnimationFrame(passo);return;}
+    if(el>PAUSA){
+      const k=Math.min(1,(el-PAUSA)/DUR),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+      const A=c.quadros[i].p,B=c.quadros[i+1].p,P={};
+      c.itens.forEach(it=>{const a=A[it.id],b=B[it.id];if(a&&b)P[it.id]={x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,r:(a.r||0)+((b.r||0)-(a.r||0))*e,n:k<.5?a.n:b.n};else if(b&&k>.5)P[it.id]=b;else if(a&&k<=.5)P[it.id]=a;});
+      desenha(P);
+      if(k>=1){i++;t0=now;mostra(i);}
+    }
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+};
+
+/* ---------- roteiro ---------- */
+const EST=[['inicio','Início','Quem, onde e o quê: a situação de partida.'],['conf','Conflito','O que alguém quer e o que impede.'],['virada','Virada','O momento em que tudo muda.'],['fim','Fim','A última imagem. Como a cena fecha?']];
+const ELEM=[['espaco','Espaço e plateia','Onde fica a plateia? Por onde se entra e sai?'],['corpo','Corpo e voz','Ritmo, níveis, velocidade, volume. Que gesto marca cada personagem?'],['figurino','Figurino e adereço','Uma peça de roupa ou um objeto pessoal por personagem.'],['luz','Luz','Claro, escuro, lanterna, foco. O que a luz esconde?'],['som','Som e trilha','Ruídos feitos ao vivo, música, silêncio.'],['objeto','Objeto e cenário','O mínimo que conta o lugar. Algum objeto muda de função?']];
+const mins=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function rRoteiro(){
+  const c=C();
+  $('#titulo').value=c.titulo||'';
+  $('#estrutura').innerHTML=EST.map(e=>'<label class="f">'+e[1]+'<textarea data-rot="'+e[0]+'" placeholder="'+e[2]+'">'+esc(c.rot[e[0]]||'')+'</textarea></label>').join('');
+  const at=c.itens.filter(i=>i.k==='ator');
+  $('#pers').innerHTML=at.length?at.map(a=>'<div class="per"><h4><i style="background:'+a.cor+'"></i>'+esc(a.nome)+'</h4><label class="f">Quem é<input type="text" data-pa="'+a.id+'" data-c="desc" value="'+esc(a.desc||'')+'"></label><label class="f">O que quer<input type="text" data-pa="'+a.id+'" data-c="quer" value="'+esc(a.quer||'')+'"></label><label class="f">Gesto que a marca<input type="text" data-pa="'+a.id+'" data-c="gesto" value="'+esc(a.gesto||'')+'"></label><label class="f">Figurino ou adereço<input type="text" data-pa="'+a.id+'" data-c="fig" value="'+esc(a.fig||'')+'"></label></div>').join(''):'<p class="mini">Sem atores no palco ainda.</p>';
+  $('#passos').innerHTML=c.quadros.map((q,i)=>'<div class="passo"><b>'+(i+1)+'</b><label class="f">'+esc(q.n||'Quadro')+' · ação<textarea data-qt="'+i+'" rows="2">'+esc(q.txt||'')+'</textarea></label><label class="f">Fala ou rubrica<textarea data-qf="'+i+'" rows="2">'+esc(q.fala||'')+'</textarea></label><div class="f">Deixa de luz ou som<textarea data-qd="'+i+'" rows="2">'+esc(q.deixa||'')+'</textarea><span class="seg-n">Dura <input type="number" min="5" max="600" step="5" data-qs="'+i+'" value="'+(q.seg||30)+'" aria-label="Segundos do quadro '+(i+1)+'"> s</span></div></div>').join('');
+  $('#elementos').innerHTML=ELEM.map(e=>'<label class="f">'+e[1]+'<textarea data-el="'+e[0]+'" placeholder="'+e[2]+'">'+esc(c.el[e[0]]||'')+'</textarea></label>').join('');
+  rDur();rFicha();
+}
+function rDur(){
+  const c=C(),t=c.quadros.reduce((s,q)=>s+(+q.seg||0),0),lim=/dois minutos/.test(c.desafio||'')?120:180;
+  $('#durT').textContent=mins(t);$('#durB').style.width=Math.min(100,t/lim*100)+'%';
+  $('#durM').textContent=t>lim?'Passou de '+mins(lim)+': corte um quadro ou acelere.':'Referência: até '+mins(lim)+(lim===120?' (desafio da cena).':' para uma cena curta de sala.');
+}
+function ficha(){
+  const c=C(),L=c.ling!=null?LING[c.ling]:null;
+  const at=c.itens.filter(i=>i.k==='ator');
+  let t=(c.titulo||'Cena sem título').toUpperCase()+'\n\nEspaço: '+ESP[c.espaco]+(L?'\nLinguagem: '+L.n+' — '+L.d:'')+(c.desafio?'\nDesafio: '+c.desafio:'')+'\nDuração estimada: '+mins(c.quadros.reduce((s,q)=>s+(+q.seg||0),0))+'\n\nPERSONAGENS\n';
+  at.forEach(a=>{t+='- '+a.nome+(a.desc?' ('+a.desc+')':'')+(a.quer?'. Quer: '+a.quer:'')+(a.gesto?'. Gesto: '+a.gesto:'')+(a.fig?'. Figurino: '+a.fig:'')+'\n';});
+  t+='\nESTRUTURA\n';EST.forEach(e=>{t+=e[1]+': '+(c.rot[e[0]]||'—')+'\n';});
+  t+='\nQUADROS\n';
+  c.quadros.forEach((q,i)=>{const em=at.filter(it=>q.p[it.id]).map(it=>it.nome+(q.p[it.id].n?' ('+NIV[q.p[it.id].n]+')':'')).join(', ');t+=(i+1)+'. '+(q.n||'Quadro')+' ('+(q.seg||30)+' s): '+(q.txt||'—')+(q.fala?'\n   Fala/rubrica: '+q.fala:'')+(q.deixa?'\n   Deixa: '+q.deixa:'')+'\n   Em cena: '+(em||'ninguém')+'\n';});
+  const els=ELEM.filter(e=>c.el[e[0]]);if(els.length){t+='\nELEMENTOS DA ENCENAÇÃO\n';els.forEach(e=>{t+=e[1]+': '+c.el[e[0]]+'\n';});}
+  return t;
+}
+function rFicha(){$('#ficha').textContent=ficha();}
+$('#roteiro').addEventListener('input',e=>{
+  const d=e.target.dataset,c=C();
+  if(e.target.id==='titulo')c.titulo=e.target.value;
+  else if(d.rot)c.rot[d.rot]=e.target.value;
+  else if(d.el)c.el[d.el]=e.target.value;
+  else if(d.qt)c.quadros[+d.qt].txt=e.target.value;
+  else if(d.qf)c.quadros[+d.qf].fala=e.target.value;
+  else if(d.qd)c.quadros[+d.qd].deixa=e.target.value;
+  else if(d.qs){c.quadros[+d.qs].seg=Math.max(0,+e.target.value||0);rDur();}
+  else if(d.pa){const a=item(d.pa);if(a)a[d.c]=e.target.value;}
+  else return;
+  rFicha();guarda();
+});
+const copia=async(txt,msg,alvo)=>{try{await navigator.clipboard.writeText(txt);msg.textContent='Copiado.';}catch(err){if(alvo){alvo.focus();if(alvo.select)alvo.select();else{const r=document.createRange();r.selectNodeContents(alvo);const s=getSelection();s.removeAllRanges();s.addRange(r);}}msg.textContent='Texto selecionado: use Copiar do aparelho.';}};
+$('#copiarFicha').onclick=()=>copia(ficha(),$('#copiado'),$('#ficha'));
+
+/* ---------- modo aula ---------- */
+let tick=null,fim=0,ac=null;
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+const CRIT=[['Quem, Onde e O quê','Mostrados pela ação física, sem precisar explicar?'],['Conflito e virada','Há algo em jogo e um momento em que a cena muda?'],['Marcação','Todos visíveis, espaço ocupado, deslocamentos com sentido?'],['Linguagem e desafio','A linguagem aparece e a restrição foi resolvida?'],['Escuta do grupo','Contracena, ritmo e todos em jogo?']];
+const NIVA=['em construção','presente','forte'];
+function sinal(){if(!S.aula.som||!ac)return;try{[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.28);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3);});}catch(e){}}
+function rAula(){
+  const A=S.aula;
+  $('#etNome').textContent=(A.i+1)+'. '+A.et[A.i][0];
+  $('#tempo').textContent=mmss(A.rest);
+  $('#relogio').classList.toggle('acabou',A.rest<=0);
+  $('#tPlay').textContent=tick?'Pausar':(A.rest<A.et[A.i][1]*60?'Continuar':'Começar');
+  $('#tSom').checked=!!A.som;
+  $('#etapas').innerHTML=A.et.map((e,i)=>{const tot=e[1]*60,feito=i<A.i?1:i>A.i?0:1-A.rest/Math.max(1,tot);return '<div class="etapa'+(i===A.i?' ativa':'')+'"><span><b>'+(i+1)+'.</b> '+esc(e[0])+'</span><input type="number" min="1" max="90" value="'+e[1]+'" data-min="'+i+'" aria-label="Minutos de '+esc(e[0])+'"><div class="bar"><i style="width:'+Math.round(feito*100)+'%"></i></div></div>';}).join('')+'<p class="mini" style="margin:4px 0 0">Total: '+A.et.reduce((s,e)=>s+e[1],0)+' minutos.</p>';
+  $('#nGrupos').value=String(S.grupos.length||4);
+  $('#ordemTxt').textContent=S.ordem&&S.ordem.length===S.grupos.length?'Ordem das mostras: '+S.ordem.map(i=>'Grupo '+(i+1)).join(' → '):'';
+  $('#grupos').innerHTML=S.grupos.map((g,i)=>{g.av=g.av||{};const pts=CRIT.reduce((s,c,k)=>s+(g.av[k]!=null?g.av[k]+1:0),0),feitos=Object.keys(g.av).length;
+    return '<div class="grupo"><h4>Grupo '+(i+1)+(S.ordem&&S.ordem.indexOf(i)>=0?'<span>'+(S.ordem.indexOf(i)+1)+'º a mostrar</span>':'')+'</h4><p><b>Quem:</b> '+esc(g.quem.l.join('; '))+'</p><p><b>Onde:</b> '+esc(g.onde)+'</p><p><b>O quê:</b> '+esc(g.oque)+'</p>'+(ANO[S.ano].includes('conf')?'<p><b>Conflito:</b> '+esc(g.conf)+'</p>':'')+(ANO[S.ano].includes('ling')?'<p><b>Linguagem:</b> '+esc(LING[g.ling].n)+'</p>':'')+'<p><b>Desafio:</b> '+esc(g.rest)+'</p><div class="linha" style="margin-top:6px"><button class="btn peq" type="button" data-gp="'+i+'">Abrir no palco</button></div>'+
+    '<details'+(g.aberto?' open':'')+' data-det="'+i+'"><summary>Rubrica'+(feitos?' · <span class="nota">'+pts+'</span> de 15':'')+'</summary>'+CRIT.map((c,k)=>'<div class="crit"><p><b>'+c[0]+'.</b> '+c[1]+'</p><div class="seg">'+NIVA.map((v,j)=>'<button type="button" data-av="'+i+'.'+k+'.'+j+'" aria-pressed="'+(g.av[k]===j)+'">'+v+'</button>').join('')+'</div></div>').join('')+'<label class="f">Anotação<textarea data-gn="'+i+'" rows="2">'+esc(g.nota||'')+'</textarea></label></details></div>';}).join('');
+}
+function para(){clearInterval(tick);tick=null;}
+$('#tPlay').onclick=()=>{
+  const A=S.aula;
+  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}
+  if(tick){para();rAula();guarda();return;}
+  if(A.rest<=0)A.rest=A.et[A.i][1]*60;
+  fim=Date.now()+A.rest*1000;
+  tick=setInterval(()=>{A.rest=(fim-Date.now())/1000;if(A.rest<=0){A.rest=0;para();sinal();rAula();$('#etNome').textContent=(A.i+1)+'. '+A.et[A.i][0]+' · tempo!';guarda();return;}
+    $('#tempo').textContent=mmss(A.rest);const b=document.querySelector('.etapa.ativa .bar i');if(b)b.style.width=Math.round((1-A.rest/(A.et[A.i][1]*60))*100)+'%';},250);
+  rAula();
+};
+$('#tProx').onclick=()=>{const A=S.aula;para();A.i=(A.i+1)%A.et.length;A.rest=A.et[A.i][1]*60;rAula();guarda();};
+$('#tZero').onclick=()=>{const A=S.aula;para();A.i=0;A.rest=A.et[0][1]*60;rAula();guarda();};
+$('#tCheia').onclick=()=>tela($('#relogio'));
+$('#tSom').onchange=e=>{S.aula.som=e.target.checked;guarda();};
+$('#etapas').addEventListener('change',e=>{const i=e.target.dataset.min;if(i==null)return;const A=S.aula,v=Math.max(1,Math.min(90,+e.target.value||1));A.et[+i][1]=v;if(+i===A.i&&!tick)A.rest=v*60;rAula();guarda();});
+$('#sortGrupos').onclick=()=>{
+  const n=+$('#nGrupos').value,usados=[];
+  S.grupos=Array.from({length:n},()=>{const g={av:{}};CARTAS.forEach(c=>g[c.k]=sorteia(c.k,S.tema,S.n));let t=0;while(usados.includes(g.ling)&&t++<30)g.ling=sorteia('ling');usados.push(g.ling);return g;});
+  S.ordem=null;rAula();guarda();
+};
+$('#ordem').onclick=()=>{const o=S.grupos.map((g,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}S.ordem=o;rAula();guarda();};
+$('#grupos').addEventListener('click',e=>{
+  const b=e.target.closest('[data-gp]'),av=e.target.closest('[data-av]');
+  if(b){const i=+b.dataset.gp,c=cenaDe(S.grupos[i],S.ano);c.titulo='Grupo '+(i+1)+' · '+c.titulo;abreCena(c);}
+  if(av){const[i,k,j]=av.dataset.av.split('.').map(Number),g=S.grupos[i];g.av=g.av||{};if(g.av[k]===j)delete g.av[k];else g.av[k]=j;g.aberto=true;rAula();guarda();}
+});
+$('#grupos').addEventListener('toggle',e=>{const d=e.target.closest('[data-det]');if(d)S.grupos[+d.dataset.det].aberto=d.open;},true);
+$('#grupos').addEventListener('input',e=>{const n=e.target.dataset.gn;if(n==null)return;S.grupos[+n].nota=e.target.value;guarda();});
+
+/* ---------- minhas cenas e código da cena ---------- */
+const lerCenas=()=>ls.get('marcacao.cenas.v1')||[];
+function rCenas(){
+  const L=lerCenas();
+  $('#listaCenas').innerHTML=L.length?L.map((c,i)=>'<div class="grupo"><h4>'+esc(c.cena.titulo||'Sem título')+'</h4><p class="mini">'+esc(c.quando)+' · '+c.cena.quadros.length+' quadros · '+c.cena.itens.filter(x=>x.k==='ator').length+' atores</p><div class="linha"><button class="btn peq pri" type="button" data-abre="'+i+'">Abrir</button><button class="btn peq" type="button" data-apaga="'+i+'">Apagar</button></div></div>').join(''):'<p class="mini">Nenhuma cena guardada ainda. A cena aberta agora é «'+esc(C().titulo||'sem título')+'».</p>';
+}
+$('#salvar').onclick=()=>{const L=lerCenas(),d=new Date();L.unshift({quando:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),cena:clone(C())});ls.set('marcacao.cenas.v1',L.slice(0,60));$('#salvo').textContent='Guardada.';rCenas();};
+$('#nova').onclick=()=>{const c=cenaDe(S.c,S.ano);c.titulo='Cena nova';abreCena(c);};
+let apagando=null;
+$('#listaCenas').addEventListener('click',e=>{const a=e.target.closest('[data-abre]'),d=e.target.closest('[data-apaga]'),L=lerCenas();
+  if(a)abreCena(clone(L[+a.dataset.abre].cena));
+  if(d){const i=+d.dataset.apaga;if(apagando!==i){apagando=i;d.textContent='Confirmar apagar';return;}apagando=null;L.splice(i,1);ls.set('marcacao.cenas.v1',L);rCenas();}});
+const codifica=c=>'MARCACAO1:'+btoa(unescape(encodeURIComponent(JSON.stringify(c))));
+$('#codCopia').onclick=()=>{const t=codifica(C());$('#codTxt').value=t;copia(t,$('#codMsg'),$('#codTxt'));};
+$('#codAbre').onclick=()=>{
+  const t=$('#codTxt').value.trim();
+  try{if(!t.startsWith('MARCACAO1:'))throw 0;const c=JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))));if(!c||!Array.isArray(c.quadros)||!Array.isArray(c.itens)||!c.quadros.length)throw 0;
+    c.itens=c.itens.filter(i=>i&&i.id&&['ator','obj','luz'].includes(i.k));c.itens.forEach(i=>{i.nome=String(i.nome||'');if(i.k==='ator'&&!/^#[0-9a-f]{6}$/i.test(i.cor))i.cor=COR[0];if(i.k==='obj'&&!OBJ[i.tipo])i.tipo='caixa';});
+    if(!ESP[c.espaco])c.espaco='italiano';if(c.ling!=null&&!LING[c.ling])c.ling=null;
+    c.quadros.forEach(q=>{q.p=q.p||{};Object.values(q.p).forEach(p=>{p.x=+p.x||0;p.y=+p.y||0;p.r=+p.r||0;p.n=Math.max(0,Math.min(3,+p.n||0));});});
+    c.atual=0;$('#codMsg').textContent='Cena aberta.';abreCena(c);}
+  catch(e){$('#codMsg').textContent='Esse código não abriu. Confira se foi colado inteiro, começando por MARCACAO1:';}
+};
+
+/* ---------- documento do grupo ---------- */
+const DCAMPOS=[['dGrupo','grupo'],['dTurma','turma'],['dData','data'],['dProf','prof'],['dQueria','queria'],['dDescob','descob'],['dMuda','muda']];
+const fichaTxt=(k,v)=>k==='quem'?cap(lista(v.l))+' ('+v.rel+')':k==='ling'?LING[v].n+': '+LING[v].d:cap(v);
+const ou=(v,txt)=>v?esc(v):'<span class="vazio">'+(txt||'a preencher')+'</span>';
+const br=v=>esc(v).replace(/\n/g,'<br>');
+function plantaDoc(i){const k=K,s=sel;K=1;sel=null;const r=planta(null,i,'d'+i);K=k;sel=s;return r;}
+function docHTML(){
+  const c=C(),d=c.doc,L=c.ling!=null?LING[c.ling]:null,at=c.itens.filter(i=>i.k==='ator');
+  let h='<p class="sobre">Projeto de cena · Marcação</p><h1>'+esc(c.titulo||'Cena sem título')+'</h1>';
+  h+='<div class="meta"><span><b>Grupo</b>'+(d.grupo?br(d.grupo):ou(''))+'</span><span><b>Turma</b>'+ou(d.turma)+'</span><span><b>Data</b>'+ou(d.data)+'</span><span><b>Professor ou professora</b>'+ou(d.prof)+'</span></div>';
+  if(c.origem){const V=ANO[c.ano||3];h+='<h2>A ideia</h2><p class="frase">'+esc(frase(c.origem,c.ano||3))+'</p><table>'+CARTAS.filter(x=>V.includes(x.k)).map(x=>'<tr><th>'+x.t+'</th><td>'+esc(fichaTxt(x.k,c.origem[x.k]))+'</td></tr>').join('')+'</table>';}
+  h+='<h2>Encenação</h2><table><tr><th>Espaço e plateia</th><td>'+esc(ESP[c.espaco])+'</td></tr>'+(L&&!c.origem?'<tr><th>Linguagem</th><td>'+esc(L.n+': '+L.d+' Referência: '+L.r+'.')+'</td></tr>':'')+(c.desafio&&!c.origem?'<tr><th>Desafio</th><td>'+esc(cap(c.desafio))+'</td></tr>':'')+'<tr><th>Duração estimada</th><td>'+mins(c.quadros.reduce((s,q)=>s+(+q.seg||0),0))+'</td></tr></table>';
+  h+='<h2>Personagens</h2>'+(at.length?'<table><tr><th>Personagem</th><th>Quem é · o que quer · gesto · figurino</th></tr>'+at.map(a=>'<tr><td><b>'+esc(a.nome)+'</b></td><td>'+[a.desc,a.quer&&'Quer: '+a.quer,a.gesto&&'Gesto: '+a.gesto,a.fig&&'Figurino: '+a.fig].filter(Boolean).map(esc).join('<br>')+'</td></tr>').join('')+'</table>':'<p class="vazio">Sem personagens.</p>');
+  h+='<h2>Estrutura</h2><table>'+EST.map(e=>'<tr><th>'+e[1]+'</th><td>'+ou(c.rot[e[0]])+'</td></tr>').join('')+'</table>';
+  h+='<h2>A cena quadro a quadro</h2>'+c.quadros.map((q,i)=>{const em=at.filter(a=>q.p[a.id]).map(a=>a.nome+(q.p[a.id].n?' ('+NIV[q.p[a.id].n]+')':'')).join(', ');
+    return '<div class="qd"><h3>'+(i+1)+'. '+esc(q.n||'Quadro')+' · '+(q.seg||30)+' s</h3><svg viewBox="0 0 1000 680" role="img" aria-label="Planta do quadro '+(i+1)+'">'+plantaDoc(i)+'</svg><p><b>Ação:</b> '+ou(q.txt)+'</p>'+(q.fala?'<p><b>Fala ou rubrica:</b> '+esc(q.fala)+'</p>':'')+(q.deixa?'<p><b>Deixa:</b> '+esc(q.deixa)+'</p>':'')+'<p><b>Em cena:</b> '+esc(em||'ninguém')+'</p></div>';}).join('');
+  h+='<h2>Elementos da encenação</h2><table>'+ELEM.map(e=>'<tr><th>'+e[1]+'</th><td>'+ou(c.el[e[0]])+'</td></tr>').join('')+'</table>';
+  h+='<h2>Reflexão do grupo</h2><table><tr><th>O que queríamos mostrar</th><td>'+(d.queria?br(d.queria):ou(''))+'</td></tr><tr><th>O que descobrimos fazendo</th><td>'+(d.descob?br(d.descob):ou(''))+'</td></tr><tr><th>O que mudaríamos</th><td>'+(d.muda?br(d.muda):ou(''))+'</td></tr></table>';
+  h+='<p class="fim">Documento gerado no Marcação, app de criação de cenas curtas para aulas de Teatro no Ensino Médio.</p>';
+  return h;
+}
+function docTexto(){const d=C().doc;return 'Grupo: '+(d.grupo||'').replace(/\n/g,', ')+'\nTurma: '+(d.turma||'')+'\nData: '+(d.data||'')+'\nProfessor(a): '+(d.prof||'')+'\n\n'+ficha()+'\nREFLEXÃO DO GRUPO\nO que queríamos mostrar: '+(d.queria||'')+'\nO que descobrimos fazendo: '+(d.descob||'')+'\nO que mudaríamos: '+(d.muda||'')+'\n';}
+let docT=0;
+function rFolha(){$('#folha').innerHTML=docHTML();}
+function rDoc(){const d=C().doc;DCAMPOS.forEach(f=>{$('#'+f[0]).value=d[f[1]]||'';});rFolha();}
+$('#documento').addEventListener('input',e=>{const f=DCAMPOS.find(f=>f[0]===e.target.id);if(!f)return;C().doc[f[1]]=e.target.value;guarda();clearTimeout(docT);docT=setTimeout(rFolha,250);});
+$('#docCopia').onclick=()=>copia(docTexto(),$('#docMsg'),$('#folha'));
+const naClaude=!!(window.claude&&window.claude.use);
+let dl=null;
+if(naClaude){window.claude.use('downloads').then(d=>{dl=d;$('#docxBtn').hidden=!d;}).catch(()=>{});}
+else{$('#docxBtn').hidden=false;$('#impBtn').hidden=false;}
+$('#impBtn').onclick=()=>{try{window.print();}catch(e){}};
+function carregaDocx(){return window.docx?Promise.resolve():new Promise((ok,erro)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';s.onload=ok;s.onerror=erro;document.head.appendChild(s);});}
+function svgPng(inner){return new Promise((ok,erro)=>{const src='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680">'+inner+'</svg>',img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=1000;cv.height=680;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>b?b.arrayBuffer().then(ok,erro):erro(),'image/png');};img.onerror=erro;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);});}
+async function montaDocx(){
+  await carregaDocx();
+  const X=window.docx,c=C(),d=c.doc,L=c.ling!=null?LING[c.ling]:null,at=c.itens.filter(i=>i.k==='ator'),ch=[];
+  const par=(txt,o)=>new X.Paragraph(Object.assign({children:[new X.TextRun({text:txt||'',bold:o&&o.b,size:o&&o.s,color:o&&o.cor,italics:o&&o.i})],spacing:{after:120}},o&&o.p||{}));
+  const tit=(txt,n)=>new X.Paragraph({heading:n===1?X.HeadingLevel.HEADING_1:X.HeadingLevel.HEADING_2,spacing:{before:n===1?0:320,after:140},children:[new X.TextRun({text:txt,bold:true,size:n===1?44:30,color:n===1?'1D1416':'6E1230'})]});
+  const cel=(txt,b,w)=>new X.TableCell({width:{size:w,type:X.WidthType.PERCENTAGE},shading:b?{fill:'F7F1EE'}:undefined,margins:{top:80,bottom:80,left:120,right:120},children:String(txt||'—').split('\n').map(l=>new X.Paragraph({children:[new X.TextRun({text:l,bold:b})]}))});
+  const tab=rows=>new X.Table({width:{size:100,type:X.WidthType.PERCENTAGE},rows:rows.map(r=>new X.TableRow({children:[cel(r[0],true,30),cel(r[1],false,70)]}))});
+  ch.push(par('Projeto de cena · Marcação',{s:20,cor:'6D5A5F'}),tit(c.titulo||'Cena sem título',1));
+  ch.push(tab([['Grupo',d.grupo],['Turma',d.turma],['Data',d.data],['Professor ou professora',d.prof]]));
+  if(c.origem){const V=ANO[c.ano||3];ch.push(tit('A ideia'),par(frase(c.origem,c.ano||3),{i:true}),tab(CARTAS.filter(x=>V.includes(x.k)).map(x=>[x.t,fichaTxt(x.k,c.origem[x.k])])));}
+  const enc=[['Espaço e plateia',ESP[c.espaco]]];if(L&&!c.origem)enc.push(['Linguagem',L.n+': '+L.d+' Referência: '+L.r+'.']);if(c.desafio&&!c.origem)enc.push(['Desafio',cap(c.desafio)]);enc.push(['Duração estimada',mins(c.quadros.reduce((s,q)=>s+(+q.seg||0),0))]);
+  ch.push(tit('Encenação'),tab(enc));
+  ch.push(tit('Personagens'),at.length?tab(at.map(a=>[a.nome,[a.desc,a.quer&&'Quer: '+a.quer,a.gesto&&'Gesto: '+a.gesto,a.fig&&'Figurino: '+a.fig].filter(Boolean).join('\n')])):par('Sem personagens.'));
+  ch.push(tit('Estrutura'),tab(EST.map(e=>[e[1],c.rot[e[0]]])));
+  ch.push(tit('A cena quadro a quadro'));
+  for(let i=0;i<c.quadros.length;i++){const q=c.quadros[i],em=at.filter(a=>q.p[a.id]).map(a=>a.nome+(q.p[a.id].n?' ('+NIV[q.p[a.id].n]+')':'')).join(', ');
+    ch.push(par((i+1)+'. '+(q.n||'Quadro')+' · '+(q.seg||30)+' s',{b:true,s:26,p:{spacing:{before:240,after:80},keepNext:true}}));
+    try{const png=await svgPng(plantaDoc(i));ch.push(new X.Paragraph({keepNext:true,children:[new X.ImageRun({data:png,transformation:{width:560,height:381}})]}));}catch(e){}
+    ch.push(par('Ação: '+(q.txt||'—')));if(q.fala)ch.push(par('Fala ou rubrica: '+q.fala));if(q.deixa)ch.push(par('Deixa: '+q.deixa));ch.push(par('Em cena: '+(em||'ninguém')));}
+  ch.push(tit('Elementos da encenação'),tab(ELEM.map(e=>[e[1],c.el[e[0]]])));
+  ch.push(tit('Reflexão do grupo'),tab([['O que queríamos mostrar',d.queria],['O que descobrimos fazendo',d.descob],['O que mudaríamos',d.muda]]));
+  ch.push(par('Documento gerado no Marcação, app de criação de cenas curtas para aulas de Teatro no Ensino Médio.',{s:18,cor:'6D5A5F',p:{spacing:{before:360}}}));
+  const doc=new X.Document({creator:'Marcação',title:c.titulo||'Cena',styles:{default:{document:{run:{font:'Arial',size:22}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},children:ch}]});
+  return X.Packer.toBlob(doc);
+}
+const nomeArq=()=>('Cena - '+(C().titulo||'sem titulo')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,80)+'.docx';
+$('#docxBtn').onclick=async()=>{
+  const m=$('#docMsg'),b=$('#docxBtn');b.disabled=true;m.textContent='Montando o documento…';
+  try{
+    const blob=await montaDocx(),nome=nomeArq();
+    if(dl){try{await dl.save({filename:nome,data:blob});m.textContent='Documento salvo: '+nome;}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelado.':(e&&e.code==='host_unavailable'?'Este aplicativo não salva arquivos; abra num navegador ou no computador.':'Não foi possível baixar aqui. Use «Copiar o texto».');}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);m.textContent='Documento pronto: '+nome;}
+  }catch(e){m.textContent='Não consegui montar o Word agora (sem internet?). Use «Copiar o texto».';}
+  b.disabled=false;
+};
+
+/* ---------- app instalável (quando hospedado na web, fora do Claude) ---------- */
+if(!naClaude&&/^https:$/.test(location.protocol)){
+  const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+  const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icons/apple-touch-icon.png';document.head.appendChild(a);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let pedido=null;const bi=$('#instalar');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;bi.hidden=false;});
+  bi.onclick=async()=>{if(!pedido)return;pedido.prompt();try{await pedido.userChoice;}catch(e){}pedido=null;bi.hidden=true;};
+  addEventListener('appinstalled',()=>{bi.hidden=true;});
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(ios&&!inst&&!ls.get('marcacao.iosDica')){$('#dicaIos').hidden=false;$('#dicaIos').onclick=()=>{$('#dicaIos').hidden=true;ls.set('marcacao.iosDica',1);};}
+}
+
+/* ---------- navegação ---------- */
+const SECS=['sortear','palco','roteiro','documento','aula','cenas','fundamentos'];
+function rota(){
+  const h=location.hash.slice(1),v=SECS.includes(h)?h:'sortear';
+  SECS.forEach(s=>{document.getElementById(s).hidden=s!==v;});
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(v==='sortear')rCartas();if(v==='palco')rPalco();if(v==='roteiro')rRoteiro();if(v==='documento')rDoc();if(v==='aula')rAula();if(v==='cenas')rCenas();
+}
+addEventListener('hashchange',()=>{if(anim)paraAnim();rota();scrollTo(0,0);});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#palco').hidden&&!anim)desenha();},150);});
+rota();
+}
+</script>
+</body>
+</html>

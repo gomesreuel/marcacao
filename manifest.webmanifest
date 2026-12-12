@@ -1,0 +1,19 @@
+{
+  "name": "Marcação — cenas curtas para aulas de Teatro",
+  "short_name": "Marcação",
+  "description": "Crie, marque e mostre cenas curtas na aula de Teatro do Ensino Médio: sorteio da situação, planta do palco, roteiro, modo aula e documento do grupo.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F1EE",
+  "theme_color": "#6E1230",
+  "categories": ["education", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

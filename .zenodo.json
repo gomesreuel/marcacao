@@ -1,0 +1,12 @@
+{
+  "title": "Marcação: criação de cenas curtas para aulas de Teatro no Ensino Médio",
+  "upload_type": "software",
+  "description": "<p>Aplicativo web gratuito para criar, marcar e mostrar cenas curtas nas aulas de Teatro do Ensino Médio. O grupo sorteia a situação (Quem, Onde, O quê, conflito, circunstância, linguagem da encenação e desafio, com fichas por ano), desenha a marcação de atores, objetos e luzes numa planta do palco, quadro a quadro, recebe uma leitura da marcação como a plateia veria e passa a cena animada.</p><p>Inclui roteiro em quadros (canovaccio) com personagens, deixas e duração; documento do grupo em Word (.docx) com a planta de cada quadro e a reflexão do grupo; modo aula com cronômetro, sorteio para os grupos, ordem das mostras, rubrica de avaliação, sequência de seis aulas, aquecimentos e roda de apreciação; glossário do palco e referências (Spolin, Stanislavski, Brecht, Boal, Meyerhold, commedia dell'arte, Desgranges; BNCC, EM13LGG603).</p><p>Acesse: https://gomesreuel.github.io/marcacao/</p>",
+  "creators": [
+    {"name": "Silva, Reuel Gomes da"}
+  ],
+  "keywords": ["teatro", "ensino de teatro", "encenação", "marcação", "jogos teatrais", "Ensino Médio", "arte", "BNCC", "aplicativo web"],
+  "language": "por",
+  "license": "MIT",
+  "notes": "Código sob licença MIT; textos e materiais didáticos sob CC BY-SA 4.0. Desenvolvido com mediação do Claude (Anthropic)."
+}
