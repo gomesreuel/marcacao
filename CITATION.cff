@@ -7,6 +7,7 @@ authors:
     given-names: "Reuel Gomes da"
     email: "reuel.aulas@gmail.com"
 license: MIT
+doi: "10.5281/zenodo.25109960"
 url: "https://gomesreuel.github.io/marcacao/"
 repository-code: "https://github.com/gomesreuel/marcacao"
 version: "1.0.0"

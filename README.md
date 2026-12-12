@@ -6,6 +6,8 @@ Marcação é um aplicativo web gratuito que acompanha o grupo do sorteio da sit
 
 Acesse: https://gomesreuel.github.io/marcacao/
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109960.svg)](https://doi.org/10.5281/zenodo.25109960)
+
 ## Instalar no celular ou tablet
 
 O Marcação funciona como app (PWA): abre em tela cheia, tem ícone próprio e funciona sem internet depois da primeira visita.
@@ -30,7 +32,7 @@ Jogos teatrais e a estrutura Onde, Quem e O quê (Viola Spolin; no Brasil, Ingri
 
 ## Como citar
 
-Silva, Reuel Gomes da. *Marcação: criação de cenas curtas para aulas de Teatro no Ensino Médio* (versão 1.0.0). Software. Disponível em: https://gomesreuel.github.io/marcacao/
+Silva, Reuel Gomes da. *Marcação: criação de cenas curtas para aulas de Teatro no Ensino Médio* (versão 1.0.0). Software. DOI: https://doi.org/10.5281/zenodo.25109960. Disponível em: https://gomesreuel.github.io/marcacao/
 
 ## Licença
 
