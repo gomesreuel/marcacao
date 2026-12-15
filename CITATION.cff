@@ -10,8 +10,8 @@ license: MIT
 doi: "10.5281/zenodo.25109960"
 url: "https://gomesreuel.github.io/marcacao/"
 repository-code: "https://github.com/gomesreuel/marcacao"
-version: "1.0.0"
-date-released: "2026-12-12"
+version: "1.0.1"
+date-released: "2026-12-15"
 keywords:
   - teatro
   - ensino de teatro

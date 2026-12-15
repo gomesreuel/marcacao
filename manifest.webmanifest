@@ -3,7 +3,7 @@
   "short_name": "Marcação",
   "description": "Crie, marque e mostre cenas curtas na aula de Teatro do Ensino Médio: sorteio da situação, planta do palco, roteiro, modo aula e documento do grupo.",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "/marcacao/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
