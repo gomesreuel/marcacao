@@ -1,5 +1,5 @@
 // Marcação — funcionamento offline
-const CACHE = 'marcacao-v4';
+const CACHE = 'marcacao-v5';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', e => {

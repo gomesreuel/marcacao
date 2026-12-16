@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marcação</title>
-<meta name="claude:search" content="Aplicativo para criar cenas curtas de teatro na sala de aula do Ensino Médio. Sorteia quem, onde, o quê, conflito, linguagem cênica e um desafio de encenação, com fichas por ano; marca atores, objetos e luzes numa planta do palco, quadro a quadro, com dicas de marcação e a cena animada. Tem roteiro em quadros com personagens, deixas e duração, modo aula com cronômetro, grupos, rubrica de avaliação e sequência de aulas, glossário de teatro, navegação por barra inferior no celular e um documento do grupo para baixar em Word com a planta de cada quadro. Parecido com um caderno de direção ou um gerador de improviso.">
+<meta name="claude:search" content="Aplicativo para criar cenas curtas de teatro na sala de aula do Ensino Médio. Sorteia quem, onde, o quê, conflito, linguagem cênica e um desafio de encenação, com fichas por ano; marca atores, objetos e luzes numa planta do palco, quadro a quadro, com dicas de marcação e a cena animada. Tem roteiro em quadros com personagens, deixas e duração, modo aula com cronômetro, grupos, rubrica de avaliação e sequência de aulas, mapa de palco para grupos musicais com formações prontas e lista técnica, glossário de teatro, navegação por barra inferior no celular e um documento do grupo para baixar em Word com a planta de cada quadro. Parecido com um caderno de direção ou um gerador de improviso.">
 <meta name="theme-color" content="#6e1230">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -159,7 +159,7 @@ section{scroll-margin-top:var(--navh)}
     <h2>Ponto de partida</h2>
     <p>As fichas armam a cena: Quem, Onde e O quê (a tríade dos jogos teatrais), um conflito, uma circunstância, a linguagem da encenação e um desafio. O ano escolhe quantas fichas entram. Trave as que quiser manter e sorteie de novo as outras.</p>
   </div>
-  <div class="como" id="como"><b>Como funciona:</b> <span>Sorteie as fichas</span><span class="seta" aria-hidden="true">→</span><a href="#palco">Marque no palco</a><span class="seta" aria-hidden="true">→</span><a href="#roteiro">Escreva o roteiro</a><span class="seta" aria-hidden="true">→</span><a href="#documento">Gere o documento</a><button id="comoX" type="button" aria-label="Fechar o guia">×</button></div>
+  <div class="como" id="como"><b>Como funciona:</b> <span>Sorteie as fichas</span><span class="seta" aria-hidden="true">→</span><a href="#palco">Marque no palco</a><span class="seta" aria-hidden="true">→</span><a href="#roteiro">Escreva o roteiro</a><span class="seta" aria-hidden="true">→</span><a href="#documento">Gere o documento</a><span class="seta" aria-hidden="true">·</span><span>Grupo musical? <a href="#palco" id="irMusica">Monte o mapa de palco</a></span><button id="comoX" type="button" aria-label="Fechar o guia">×</button></div>
   <div class="ctrl">
     <label class="f">Ano
       <select id="ano"><option value="1">1º ano: Quem, Onde, O quê</option><option value="2">2º ano: + conflito e «e se»</option><option value="3">3º ano: todas as fichas</option></select></label>
@@ -220,6 +220,14 @@ section{scroll-margin-top:var(--navh)}
 .ferr{margin-top:6px}
 .ferr .sep{flex:1 1 0}
 .kb{display:none}
+.tec-n{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.tec-n div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.tec-n b{display:block;font-family:"Big Shoulders Stencil Display",sans-serif;font-size:30px;line-height:1}
+.tec-n span{font-size:14px;color:var(--mute)}
+.tec-t{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+.tec-t th,.tec-t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tec-t th{background:var(--bg)}
+.tec-w{overflow-x:auto}
 @media (hover:hover) and (pointer:fine){.kb{display:inline}}
 </style>
 <section id="palco" class="wrap" hidden>
@@ -249,14 +257,28 @@ section{scroll-margin-top:var(--navh)}
         <button class="btn peq pri" id="qPlay" type="button">Passar a cena</button>
       </div>
       <p class="mini">Direita e esquerda são as do ator, de frente para a plateia. Toque num elemento para editar e arraste para mover; toque no vazio do palco para soltar. <span class="kb">No teclado: setas movem, [ e ] giram, Delete leva para a coxia, Esc solta, Ctrl+Z desfaz.</span></p>
-      <h3 class="sub" style="font-size:26px;margin-top:22px">Leitura da marcação</h3>
+      <h3 class="sub" style="font-size:26px;margin-top:22px" id="lbLeitura">Leitura da marcação</h3>
       <ul class="dicas" id="dicas" aria-live="polite"></ul>
+      <div id="tecBox" hidden>
+        <h3 class="sub" style="font-size:26px;margin-top:22px">Lista técnica</h3>
+        <p class="mini" style="margin-top:-4px">Do que o grupo precisa no palco nesta formação, e os canais para quem cuida do som.</p>
+        <div id="tec"></div>
+        <div class="linha" style="margin-top:10px"><button class="btn peq" id="tecCopia" type="button">Copiar a lista técnica</button><span class="mini" id="tecMsg" aria-live="polite"></span></div>
+      </div>
     </div>
     <div class="painel">
-      <label class="f">Nome do quadro <input type="text" id="qNome"></label>
-      <label class="f">O que acontece neste quadro
+      <div>
+        <p class="f" style="margin:0 0 6px">Tipo de palco</p>
+        <div class="seg" id="modos"><button type="button" data-modo="teatro" aria-pressed="true">Cena teatral</button><button type="button" data-modo="musica" aria-pressed="false">Grupo musical</button></div>
+      </div>
+      <div id="formBox" class="linha" hidden>
+        <label class="f" style="flex:1 1 220px">Formação pronta<select id="formSel"></select></label>
+        <button class="btn peq pri" id="formAplica" type="button" style="align-self:end">Montar no palco</button>
+      </div>
+      <label class="f"><span id="lbNome">Nome do quadro</span> <input type="text" id="qNome"></label>
+      <label class="f"><span id="lbTxt">O que acontece neste quadro</span>
         <textarea id="qTxt" rows="2"></textarea></label>
-      <label class="f">Fala ou rubrica
+      <label class="f"><span id="lbFala">Fala ou rubrica</span>
         <textarea id="qFala" rows="2"></textarea></label>
       <div>
         <p class="f" style="margin:0 0 6px">Espaço e plateia</p>
@@ -270,11 +292,17 @@ section{scroll-margin-top:var(--navh)}
         <p class="f" style="margin:0 0 6px">Na coxia (fora de cena neste quadro)</p>
         <div class="chips" id="coxia"></div>
       </div>
-      <div class="linha">
+      <div class="linha" id="addTeatro">
         <button class="btn peq" id="addAtor" type="button">+ Ator</button>
         <select id="addObjTipo" aria-label="Tipo de objeto"></select>
         <button class="btn peq" id="addObj" type="button">+ Objeto</button>
         <button class="btn peq" id="addLuz" type="button">+ Foco de luz</button>
+      </div>
+      <div class="linha" id="addMusica" hidden>
+        <select id="addInst" aria-label="Instrumento ou voz"></select>
+        <button class="btn peq" id="addMus" type="button">+ Músico</button>
+        <select id="addEqTipo" aria-label="Equipamento"></select>
+        <button class="btn peq" id="addEq" type="button">+ Equipamento</button>
       </div>
     </div>
   </div>
@@ -606,6 +634,18 @@ const ANO={1:['quem','onde','oque','rest'],2:['quem','onde','oque','conf','ese',
 const COR=['#ffd23f','#22c1d6','#ff5c8a','#8fd14f','#ff8c42','#b49cff','#f4eaeb'];
 const OBJ={cadeira:'Cadeira',banco:'Banco',mesa:'Mesa',caixa:'Caixa',porta:'Porta',escada:'Escada',tecido:'Tecido',cubo:'Cubo cênico'};
 const ESP={italiano:'Frontal (italiano)',semi:'Semiarena',arena:'Arena',corredor:'Corredor',rua:'Rua / roda'};
+/* ---------- grupos musicais: naipes, instrumentos e equipamentos ---------- */
+const NAIPE={cordas:['Cordas friccionadas','#ffd23f',1,1,'condensador acima do naipe'],madeiras:['Madeiras','#8fd14f',1,1,'condensador à frente do instrumento'],metais:['Metais','#ff8c42',1,1,'dinâmico à frente da campana'],perc:['Percussão','#ff5c8a',0,1,'dinâmico ou condensador próximo'],harm:['Teclas e cordas dedilhadas','#b49cff',1,0,'linha (DI) ou microfone'],vozes:['Vozes','#22c1d6',0,0,'microfone de voz (dinâmico de mão)'],reg:['Regência','#f4eaeb',0,1,'']};
+const INST={vl1:['Violino I','Vl1','cordas'],vl2:['Violino II','Vl2','cordas'],vla:['Viola','Vla','cordas'],vc:['Violoncelo','Vc','cordas'],cb:['Contrabaixo','Cb','cordas'],
+ fl:['Flauta','Fl','madeiras'],fd:['Flauta doce','FD','madeiras'],ob:['Oboé','Ob','madeiras'],cl:['Clarinete','Cl','madeiras'],fg:['Fagote','Fg','madeiras'],sax:['Saxofone','Sax','madeiras'],
+ tpt:['Trompete','Tpt','metais'],tpa:['Trompa','Tpa','metais'],trb:['Trombone','Tbn','metais'],tba:['Tuba','Tba','metais'],
+ bat:['Bateria','Bat','perc',{cad:1,est:0,cap:'kit de microfones: bumbo, caixa e dois aéreos'}],perc:['Percussão','Perc','perc'],timp:['Tímpanos','Tímp','perc'],zab:['Zabumba','Zab','perc'],tri:['Triângulo','Tri','perc'],pand:['Pandeiro','Pd','perc'],cajon:['Cajón','Caj','perc',{cad:1,est:0}],
+ pno:['Piano','Pno','harm',{cad:1,est:0,cap:'dois condensadores na tampa aberta'}],tec:['Teclado','Tec','harm',{cad:0,est:0,di:'DI estéreo',tom:1}],vio:['Violão','Vio','harm',{cad:1,est:1,di:'DI ou condensador'}],gui:['Guitarra','Gt','harm',{cad:0,est:0,cap:'dinâmico no amplificador'}],bx:['Baixo elétrico','Bx','harm',{cad:0,est:0,di:'DI'}],cav:['Cavaquinho','Cav','harm',{cad:1,est:1}],sanf:['Sanfona','Sanf','harm',{cad:1,est:0,cap:'dois microfones (teclado e baixos)'}],
+ sop:['Soprano','S','vozes'],con:['Contralto','C','vozes'],ten:['Tenor','T','vozes'],bai:['Baixo (voz)','B','vozes'],voz:['Voz solista','Voz','vozes',{mic:1}],bv:['Vocal de apoio','BV','vozes',{mic:1}],
+ reg:['Regente','Reg','reg']};
+const iD=k=>{const a=INST[k]||INST.voz,o=a[3]||{},N=NAIPE[a[2]];return{n:a[0],ab:a[1],np:a[2],cor:N[1],cad:o.cad!=null?o.cad:N[2],est:o.est!=null?o.est:N[3],mic:o.mic||0,cap:o.cap||N[4],di:o.di||'',tom:o.tom||0};};
+const EQ={monitor:'Retorno (monitor)',amp:'Amplificador',prat:'Praticável',mesa:'Mesa de som',micp:'Microfone em pedestal',tomada:'Ponto de energia',estante:'Estante extra',cadeira:'Cadeira extra'};
+const FORM={misto:'Grupo misto com coro',cordas:'Orquestra de cordas',quarteto:'Quarteto de cordas',coro:'Coro a quatro vozes com piano',banda:'Banda (pop, rock, MPB)',forro:'Trio de forró pé de serra',fdoce:'Grupo de flauta doce'};
 const NIV=['em pé','sentado','no chão','no alto'];
 const GLOS=[['Proscênio','A parte do palco mais perto da plateia, à frente da cortina.'],['Coxia','Os lados do palco, fora da vista do público, de onde se entra e para onde se sai.'],['Rotunda','O pano de fundo, geralmente preto, que fecha o palco atrás.'],['Marcação','As posições e os deslocamentos combinados de cada ator, repetidos a cada ensaio.'],['Deixa','A fala ou ação que dá o sinal para outra coisa acontecer: uma fala, uma luz, um som.'],['Rubrica','A indicação, no texto, do que não é fala: ação, tom, entrada, pausa.'],['Quarta parede','A parede imaginária entre a cena e a plateia, que a cena realista finge não ver.'],['Abrir para a plateia','Virar o corpo em três quartos, sem dar as costas ao público.'],['Mascarar','Ficar na frente de outro ator e escondê-lo da plateia.'],['Cruzar','Atravessar o palco de um lado para o outro, passando por um colega.'],['Nível','A altura do corpo no espaço: em pé, sentado, no chão, no alto.'],['Foco','A luz que recorta uma área; também aquilo para onde a plateia deve olhar.'],['Blackout','O escuro total, de uma vez.'],['Contrarregra','Quem cuida dos objetos de cena e das trocas durante a apresentação.'],['Canovaccio','O roteiro de ações da commedia dell\'arte, sem falas escritas.'],['Fisicalização','Mostrar pelo corpo e pela relação com objetos o que não se diz.']];
 document.getElementById('glos').innerHTML=GLOS.map(g=>'<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>').join('');
@@ -658,7 +698,7 @@ const novoS=()=>({tema:'e',n:3,ano:3,lock:{},c:{quem:{l:['uma estudante do 3º a
 let S=S0&&S0.cena?S0:novoS();
 /* completa o que versões anteriores não guardavam */
 if(!S.ano)S.ano=3;if(!S.aula)S.aula=novoS().aula;if(S.aula.som==null)S.aula.som=true;if(!S.grupos)S.grupos=[];
-function arruma(c){c.quadros.forEach(q=>{if(q.seg==null)q.seg=30;if(q.deixa==null)q.deixa='';if(!q.n)q.n='Quadro';});c.rot=c.rot||{};c.el=c.el||{};c.itens.forEach(i=>{if(i.k==='ator'){i.quer=i.quer||'';i.gesto=i.gesto||'';i.fig=i.fig||'';}});if(c.ling===undefined)c.ling=1;c.doc=c.doc||{grupo:'',turma:'',data:new Date().toLocaleDateString('pt-BR'),prof:'',queria:'',descob:'',muda:''};return c;}
+function arruma(c){c.quadros.forEach(q=>{if(q.seg==null)q.seg=30;if(q.deixa==null)q.deixa='';if(!q.n)q.n='Quadro';});c.rot=c.rot||{};c.el=c.el||{};c.itens.forEach(i=>{if(i.k==='ator'){i.quer=i.quer||'';i.gesto=i.gesto||'';i.fig=i.fig||'';}});if(c.ling===undefined)c.ling=1;c.modo=c.modo||'teatro';c.itens.forEach(i=>{if(i.k==='mus'){const d=iD(i.inst);['cad','est','mic'].forEach(k=>{if(i[k]==null)i[k]=d[k];});i.cor=d.cor;}});c.doc=c.doc||{grupo:'',turma:'',data:new Date().toLocaleDateString('pt-BR'),prof:'',queria:'',descob:'',muda:''};return c;}
 arruma(S.cena);
 if(!S.cena.origem&&S.exemplo){S.cena.origem=clone(S.c);S.cena.ano=S.ano;}
 let salvarT=0;
@@ -709,7 +749,7 @@ function cenaDe(c,ano){
 }
 function abreCena(c){
   if(S.cena&&!S.exemplo){const L=lerCenas(),j=JSON.stringify(S.cena);if(!L.some(x=>JSON.stringify(x.cena)===j)){const d=new Date();L.unshift({quando:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),cena:clone(S.cena)});ls.set('marcacao.cenas.v1',L.slice(0,60));toast('A cena anterior foi guardada em Minhas cenas.');}}
-  S.cena=arruma(c);S.exemplo=false;sel=null;hist=[];fut=[];guarda();location.hash='palco';
+  S.cena=arruma(c);S.exemplo=false;sel=null;hist=[];fut=[];guarda();if(location.hash==='#palco')rPalco();else location.hash='palco';
 }
 let toastT=0;
 function toast(msg,acao,fn){const T=$('#toast'),b=$('#toastAc');$('#toastTxt').textContent=msg;b.hidden=!acao;b.textContent=acao||'';b.onclick=()=>{T.hidden=true;if(fn)fn();};T.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{T.hidden=true;},acao?7000:4000);}
@@ -778,9 +818,61 @@ function atorSVG(it,P,mal){
 function luzSVG(it,P){
   return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+')" style="cursor:grab"><circle r="120" fill="url(#gLuz'+SX+')" stroke="#ffd23f" stroke-width="2" stroke-dasharray="8 8"/><circle r="'+(16*K)+'" fill="#ffd23f"/><text y="-130" text-anchor="middle" fill="#ffd23f" font-size="'+(19*K)+'" font-family="Atkinson Hyperlegible,sans-serif">'+esc(it.nome)+'</text>'+(sel===it.id?'<circle r="128" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
 }
+/* músicos e equipamentos */
+function musSVG(it,P,mal){
+  const d=iD(it.inst),r=P.r||0,cor=d.cor;let big='';
+  if(it.inst==='pno')big='<g transform="rotate('+r+')"><path d="M-80 -40H60Q95 -40 95 0Q95 40 40 50L-80 50Z" fill="#141011" stroke="#c9ad8f" stroke-width="3"/><rect x="-80" y="30" width="120" height="20" fill="#f4eaeb" opacity=".8"/></g>';
+  if(it.inst==='bat')big='<g fill="#3a312e" stroke="#c9ad8f" stroke-width="3"><circle cx="0" cy="-48" r="30"/><circle cx="-46" cy="-18" r="18"/><circle cx="46" cy="-18" r="20"/><circle cx="-30" cy="-70" r="14"/><circle cx="34" cy="-72" r="16"/></g>';
+  if(it.inst==='timp')big='<g fill="#5a3c22" stroke="#c9ad8f" stroke-width="3"><circle cx="-36" cy="-30" r="30"/><circle cx="36" cy="-30" r="26"/></g>';
+  let rot='<g transform="rotate('+r+')">';
+  if(it.cad)rot+='<rect x="-21" y="-56" width="42" height="18" rx="5" fill="#8a7462" stroke="#c9ad8f" stroke-width="2"/>';
+  if(it.est)rot+='<path d="M-24 40H24L18 50H-18Z" fill="#c9ad8f"/><line x1="0" y1="50" x2="0" y2="60" stroke="#c9ad8f" stroke-width="3"/>';
+  if(it.mic)rot+='<line x1="20" y1="40" x2="30" y2="60" stroke="#e9dcd5" stroke-width="3"/><circle cx="18" cy="36" r="7" fill="#1d1416" stroke="#e9dcd5" stroke-width="3"/>';
+  rot+='<path d="M-12 24L0 44L12 24Z" fill="'+cor+'"/></g>';
+  const nome=it.nome&&it.nome!==it.padrao?it.nome:'';
+  return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+') scale('+K+')" style="cursor:grab">'+big+rot+
+   '<circle r="27" fill="'+cor+'" stroke="'+(mal?'#ff8c42':'#1d1416')+'" stroke-width="'+(mal?6:3)+'"/>'+
+   '<text y="7" text-anchor="middle" font-size="'+(d.ab.length>3?15:19)+'" font-weight="700" fill="#1d1416" font-family="Atkinson Hyperlegible,sans-serif">'+esc(d.ab)+'</text>'+
+   (nome?'<text y="-36" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" paint-order="stroke" stroke="#26201f" stroke-width="5">'+esc(nome)+'</text>':'')+
+   (sel===it.id?'<circle r="40" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
+}
+function eqSVG(it,P){
+  const t=it.tipo,lbl=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#e9dcd5" font-size="'+(s||16)+'" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif">';
+  let g='',h=30;
+  if(t==='prat'){const w=220*(it.w||1),hh=120*(it.h||1);h=hh/2;g='<rect x="'+(-w/2)+'" y="'+(-hh/2)+'" width="'+w+'" height="'+hh+'" rx="6" fill="#3d3431" stroke="#8a7462" stroke-width="3" stroke-dasharray="12 6"/>'+lbl(0,-hh/2+22,15)+'praticável</text>';}
+  else if(t==='monitor'){g='<path d="M-36 -16H36L28 18H-28Z" fill="#141011" stroke="#c9ad8f" stroke-width="3"/>'+lbl(0,7,15)+'R</text>';h=18;}
+  else if(t==='amp'){g='<rect x="-34" y="-24" width="68" height="48" rx="5" fill="#141011" stroke="#c9ad8f" stroke-width="3"/>'+lbl(0,6,14)+'AMP</text>';h=24;}
+  else if(t==='mesa'){g='<rect x="-70" y="-30" width="140" height="60" rx="6" fill="#141011" stroke="#c9ad8f" stroke-width="3"/>'+[ -45,-25,-5,15,35,55].map(x=>'<line x1="'+(x-5)+'" y1="-18" x2="'+(x-5)+'" y2="18" stroke="#6f625f" stroke-width="3"/>').join('')+lbl(0,52,15)+'mesa de som</text>';h=40;}
+  else if(t==='micp'){g='<line x1="0" y1="0" x2="0" y2="26" stroke="#e9dcd5" stroke-width="3"/><circle r="9" fill="#1d1416" stroke="#e9dcd5" stroke-width="3"/>';h=26;}
+  else if(t==='tomada'){g='<rect x="-15" y="-15" width="30" height="30" rx="5" fill="#f4eaeb" stroke="#1d1416" stroke-width="2"/><circle cx="-5" cy="0" r="3" fill="#1d1416"/><circle cx="5" cy="0" r="3" fill="#1d1416"/>';h=15;}
+  else if(t==='estante'){g='<path d="M-26 -6H26L18 8H-18Z" fill="#c9ad8f"/><line x1="0" y1="8" x2="0" y2="20" stroke="#c9ad8f" stroke-width="3"/>';h=20;}
+  else{g='<rect x="-24" y="-24" width="48" height="48" rx="6" fill="#8a7462" stroke="#c9ad8f" stroke-width="3"/><rect x="-24" y="-38" width="48" height="12" rx="4" fill="#c9ad8f"/>';h=24;}
+  const nm=it.nome&&it.nome!==EQ[t]&&t!=='prat'?lbl(0,h+22,15)+esc(it.nome)+'</text>':'';
+  return '<g class="tk" data-id="'+it.id+'" transform="translate('+P.x+' '+P.y+') scale('+K+') rotate('+(P.r||0)+')" style="cursor:grab">'+g+nm+(sel===it.id?'<circle r="'+(Math.max(h,30)+14)+'" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>':'')+'</g>';
+}
+const olha=(p,a)=>Math.round(Math.atan2(-(a.x-p.x),(a.y-p.y)*.57)*180/Math.PI);
+function leituraMus(q,qi){
+  const c=C(),fr=c.espaco==='italiano'||c.espaco==='semi',ms=c.itens.filter(i=>i.k==='mus'&&q.p[i.id]),D=[],mal={};
+  if(!ms.length)return{D:[['ok','Palco vazio. Escolha uma formação pronta ou acrescente músicos.']],mal};
+  const reg=ms.find(m=>m.inst==='reg'),dif=(a,b)=>Math.abs(angulo(a-b));
+  ms.forEach(m=>{if(m===reg)return;const p=q.p[m.id];
+    if(reg){if(dif(p.r||0,olha(p,q.p[reg.id]))>75){D.push(['alerta',(m.nome||iD(m.inst).n)+' não está virado para o regente. Use «Virar para o regente».']);mal[m.id]=1;}}
+    else if(fr&&Math.abs(angulo(p.r||0))>110){D.push(['alerta',(m.nome||iD(m.inst).n)+' está de costas para a plateia.']);mal[m.id]=1;}});
+  const grupos={};ms.forEach(m=>{if(m!==reg)(grupos[m.inst]=grupos[m.inst]||[]).push(q.p[m.id]);});
+  Object.keys(grupos).forEach(k=>{const g=grupos[k];if(g.length<2||g.length>=6)return;let mx=0;g.forEach(a=>g.forEach(b=>{mx=Math.max(mx,Math.hypot(a.x-b.x,(a.y-b.y)*.57));}));if(mx>.38)D.push(['dica','O naipe de '+iD(k).n.toLowerCase()+' está espalhado. Naipe junto se ouve, respira e entra junto.']);});
+  const vozes=ms.filter(m=>iD(m.inst).np==='vozes'),alto=ms.filter(m=>m.inst==='bat'),amps=c.itens.filter(i=>i.k==='eq'&&i.tipo==='amp'&&q.p[i.id]);
+  if(fr&&vozes.length&&alto.concat(amps).some(b=>vozes.some(v=>q.p[b.id].y>q.p[v.id].y+.05)))D.push(['alerta','Bateria ou amplificador à frente das vozes: o som cobre o canto. Leve-os para o fundo do palco.']);
+  const mons=c.itens.filter(i=>i.k==='eq'&&i.tipo==='monitor'&&q.p[i.id]);
+  vozes.filter(v=>v.mic).forEach(v=>{const p=q.p[v.id];if(!mons.some(m=>Math.hypot(q.p[m.id].x-p.x,(q.p[m.id].y-p.y)*.57)<.2))D.push(['dica',(v.nome||iD(v.inst).n)+' canta com microfone e não tem retorno por perto: quem canta precisa se ouvir.']);});
+  if(vozes.length>=8){const ys=vozes.map(v=>q.p[v.id].y),m=ys.reduce((s,v)=>s+v,0)/ys.length;if(ys.every(y=>Math.abs(y-m)<.05))D.push(['dica','Coro numa fileira só fica largo demais: use duas fileiras e praticáveis para todos verem o regente.']);}
+  if(fr&&reg&&q.p[reg.id].y<Math.max(...ms.filter(m=>m!==reg).map(m=>q.p[m.id].y))-.02)D.push(['dica','O regente está atrás de músicos. Em geral ele fica à frente do grupo, de costas para a plateia.']);
+  if(!D.some(d=>d[0]==='alerta'))D.unshift(['ok','Mapa legível: todos veem a referência do grupo e o som está bem distribuído.']);
+  return{D,mal};
+}
 /* lê a marcação como a plateia veria */
 const angulo=r=>{r=((r%360)+540)%360-180;return r;};
 function leitura(q,qi){
+  if(C().modo==='musica')return leituraMus(q,qi);
   const c=C(),fr=c.espaco==='italiano'||c.espaco==='semi',at=c.itens.filter(i=>i.k==='ator'&&q.p[i.id]),D=[],mal={};
   if(!at.length)return{D:[['ok','Ninguém em cena neste quadro. É um palco vazio de propósito?']],mal};
   if(fr)at.forEach(a=>{if(Math.abs(angulo(q.p[a.id].r||0))>110){D.push(['alerta',a.nome+' está de costas para a plateia. Se não for escolha, abra o corpo em três quartos.']);mal[a.id]=1;}});
@@ -801,15 +893,18 @@ function planta(P,qi,sx){
   s+='<rect width="1000" height="680" fill="#26201f"/>'+plateia(c.espaco);
   s+='<rect x="'+ST.x+'" y="'+ST.y+'" width="'+ST.w+'" height="'+ST.h+'" rx="'+(c.espaco==='rua'?200:6)+'" fill="#2f2826" stroke="#4d4240" stroke-width="2"/>';
   s+=grade(c.espaco);
-  if(!P&&qi>0){const ant=c.quadros[qi-1];c.itens.forEach(it=>{if(it.k!=='ator')return;const a=ant.p[it.id],b=pos[it.id];if(a&&b&&(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>.02)){const A=px(a),B=px(b);s+='<circle cx="'+A.x+'" cy="'+A.y+'" r="10" fill="none" stroke="'+it.cor+'" stroke-width="3" opacity=".7"/><line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="'+it.cor+'" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#seta'+SX+')" opacity=".85"/>';}});}
+  if(!P&&qi>0){const ant=c.quadros[qi-1];c.itens.forEach(it=>{if(it.k!=='ator'&&it.k!=='mus')return;const a=ant.p[it.id],b=pos[it.id];if(a&&b&&(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>.02)){const A=px(a),B=px(b);s+='<circle cx="'+A.x+'" cy="'+A.y+'" r="10" fill="none" stroke="'+it.cor+'" stroke-width="3" opacity=".7"/><line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="'+it.cor+'" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#seta'+SX+')" opacity=".85"/>';}});}
   const on=c.itens.filter(it=>pos[it.id]);
+  on.filter(i=>i.k==='eq'&&i.tipo==='prat').forEach(it=>s+=eqSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
   on.filter(i=>i.k==='luz').forEach(it=>s+=luzSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
   on.filter(i=>i.k==='obj').forEach(it=>s+=objSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
   if(c.luz)s+='<mask id="mLuz'+SX+'"><rect width="1000" height="680" fill="#fff"/>'+on.filter(i=>i.k==='luz').map(it=>{const p=px(pos[it.id]);return '<circle cx="'+p.x+'" cy="'+p.y+'" r="150" fill="url(#gMask'+SX+')"/>';}).join('')+'</mask><rect width="1000" height="680" fill="#000" opacity=".78" mask="url(#mLuz'+SX+')" pointer-events="none"/>';
+  on.filter(i=>i.k==='eq'&&i.tipo!=='prat').forEach(it=>s+=eqSVG(it,Object.assign({},pos[it.id],px(pos[it.id]))));
+  on.filter(i=>i.k==='mus').forEach(it=>s+=musSVG(it,Object.assign({},pos[it.id],px(pos[it.id])),mal[it.id]));
   on.filter(i=>i.k==='ator').forEach(it=>s+=atorSVG(it,Object.assign({},pos[it.id],px(pos[it.id])),mal[it.id]));
   return s;
 }
-function desenha(P){K=svg.clientWidth&&svg.clientWidth<560?1.6:1;svg.innerHTML=planta(P,C().atual,'');}
+function desenha(P){K=svg.clientWidth&&svg.clientWidth<560?(C().modo==='musica'&&C().itens.length>10?1.15:1.6):1;svg.innerHTML=planta(P,C().atual,'');}
 function rDicas(){const L=leitura(Q(),C().atual).D;$('#dicas').innerHTML=L.map(d=>'<li class="'+d[0]+'">'+esc(d[1])+'</li>').join('');}
 function rPalco(){
   const c=C();
@@ -821,21 +916,32 @@ function rPalco(){
   $('#qNome').value=q.n||'';$('#qTxt').value=q.txt||'';$('#qFala').value=q.fala||'';
   $('#espacos').innerHTML=Object.keys(ESP).map(k=>'<button type="button" data-esp="'+k+'" aria-pressed="'+(c.espaco===k)+'">'+ESP[k]+'</button>').join('');
   $('#luzBtn').setAttribute('aria-pressed',String(!!c.luz));
+  const mu=c.modo==='musica';
+  document.querySelectorAll('#modos [data-modo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modo===c.modo)));
+  $('#formBox').hidden=!mu;$('#addMusica').hidden=!mu;$('#addTeatro').hidden=mu;$('#tecBox').hidden=!mu;
+  $('#lbNome').textContent=mu?'Música ou formação':'Nome do quadro';$('#lbTxt').textContent=mu?'Observações (dinâmica, quem toca, trocas)':'O que acontece neste quadro';$('#lbFala').textContent=mu?'Entradas e saídas (quem começa, quem sai)':'Fala ou rubrica';
+  $('#lbLeitura').textContent=mu?'Leitura do mapa de palco':'Leitura da marcação';
+  $('#palco .sec-h p').textContent=mu?'Arraste músicos e equipamentos na planta. Cada formação é um quadro: uma para cada música, se o grupo muda de lugar.':'Arraste atores, objetos e luzes na planta. Cada quadro é uma imagem da cena, e as linhas tracejadas mostram o caminho desde o anterior.';
+  if(mu)rTec();
   const fora=c.itens.filter(it=>!q.p[it.id]);
-  $('#coxia').innerHTML=fora.length?fora.map(it=>'<button class="chip" type="button" data-entra="'+it.id+'"><i style="background:'+(it.k==='ator'?it.cor:it.k==='luz'?'#ffd23f':'#8a7462')+'"></i>'+esc(it.nome)+' · entra</button>').join(''):'<span class="mini">Todos em cena.</span>';
+  $('#coxia').innerHTML=fora.length?fora.map(it=>'<button class="chip" type="button" data-entra="'+it.id+'"><i style="background:'+(it.k==='ator'?it.cor:it.k==='mus'?iD(it.inst).cor:it.k==='luz'?'#ffd23f':'#8a7462')+'"></i>'+esc(it.nome)+' · entra</button>').join(''):'<span class="mini">Todos no palco.</span>';
   rSel();
 }
 function rSel(){
   const box=$('#sel'),it=sel&&item(sel);
   if(!it||!Q().p[it.id]){box.hidden=true;return;}
   box.hidden=false;
-  const p=Q().p[it.id],tipo=it.k==='ator'?'Ator':it.k==='luz'?'Foco de luz':OBJ[it.tipo];
+  const p=Q().p[it.id],tipo=it.k==='ator'?'Ator':it.k==='luz'?'Foco de luz':it.k==='mus'?iD(it.inst).n:it.k==='eq'?EQ[it.tipo]:OBJ[it.tipo];
+  const regS=it.k==='mus'&&C().itens.find(i=>i.k==='mus'&&i.inst==='reg'&&i!==it&&Q().p[i.id]);
   box.innerHTML='<div class="topo-sel"><label class="f">'+tipo+' · nome <input type="text" id="selNome" value="'+esc(it.nome)+'"></label><button class="btn peq" type="button" id="selOk">Pronto</button></div>'+
    (it.k==='ator'?'<div class="cores" role="group" aria-label="Cor da fita">'+COR.map(c=>'<button type="button" data-cor="'+c+'" style="background:'+c+'" aria-label="Cor da fita '+c+'" aria-pressed="'+(it.cor===c)+'"></button>').join('')+'</div><div><p class="f" style="margin:0 0 6px">Nível neste quadro</p><div class="seg">'+NIV.map((v,i)=>'<button type="button" data-niv="'+i+'" aria-pressed="'+((p.n||0)===i)+'">'+v+'</button>').join('')+'</div></div>':'')+
-   (it.k!=='luz'?'<div class="linha"><button class="btn peq" type="button" data-gira="-45">↺ Girar</button><button class="btn peq" type="button" data-gira="45">Girar ↻</button><button class="btn peq" type="button" data-gira="0">De frente para a plateia</button></div>':'')+
+   (it.k==='mus'?'<label class="f">Instrumento ou voz<select id="selInst">'+instOpts(it.inst)+'</select></label><div class="seg" role="group" aria-label="Itens do músico">'+[['cad','Sentado, com cadeira'],['est','Estante'],['mic','Microfone']].map(o=>'<button type="button" data-tg="'+o[0]+'" aria-pressed="'+!!it[o[0]]+'">'+o[1]+'</button>').join('')+'</div>':'')+
+   (it.k==='eq'&&it.tipo==='prat'?'<div class="linha"><button class="btn peq" type="button" data-tam="w,.25">Mais largo</button><button class="btn peq" type="button" data-tam="w,-.25">Mais estreito</button><button class="btn peq" type="button" data-tam="h,.25">Mais fundo</button><button class="btn peq" type="button" data-tam="h,-.25">Mais raso</button></div>':'')+
+   (it.k!=='luz'&&!(it.k==='eq'&&it.tipo==='prat')?'<div class="linha"><button class="btn peq" type="button" data-gira="-45">↺ Girar</button><button class="btn peq" type="button" data-gira="45">Girar ↻</button>'+(regS?'<button class="btn peq" type="button" id="selReg">Virar para o regente</button>':'')+'<button class="btn peq" type="button" data-gira="0">De frente para a plateia</button></div>':'')+
    '<div class="linha"><button class="btn peq" type="button" id="selCoxia">Sai para a coxia</button><button class="btn peq" type="button" id="selDel">Apagar da cena toda</button></div>';
 }
 let nomeT=0;
+$('#sel').addEventListener('change',e=>{if(e.target.id!=='selInst')return;const it=item(sel);if(!it)return;snap();const ant=iD(it.inst),d=iD(e.target.value);if(it.nome===it.padrao){it.nome=d.n;it.padrao=d.n;}it.inst=e.target.value;it.cor=d.cor;if(ant.np!==d.np){it.cad=d.cad;it.est=d.est;it.mic=d.mic;}rPalco();guarda();});
 $('#sel').addEventListener('input',e=>{if(e.target.id==='selNome'){if(!nomeT)snap();clearTimeout(nomeT);nomeT=setTimeout(()=>nomeT=0,1200);item(sel).nome=e.target.value;desenha();guarda();}});
 $('#sel').addEventListener('click',e=>{
   const it=item(sel);if(!it)return;
@@ -843,6 +949,9 @@ $('#sel').addEventListener('click',e=>{
   if(cor){snap();it.cor=cor.dataset.cor;}
   else if(g){snap();const v=+g.dataset.gira;p.r=v===0?0:((p.r||0)+v)%360;}
   else if(nv){snap();p.n=+nv.dataset.niv;}
+  else if(e.target.closest('[data-tg]')){snap();const k=e.target.closest('[data-tg]').dataset.tg;it[k]=it[k]?0:1;}
+  else if(e.target.closest('[data-tam]')){snap();const[k,v]=e.target.closest('[data-tam]').dataset.tam.split(',');it[k]=Math.max(.5,Math.min(4,(it[k]||1)+ +v));}
+  else if(e.target.id==='selReg'){const rg=C().itens.find(i=>i.k==='mus'&&i.inst==='reg'&&i!==it&&Q().p[i.id]);if(rg){snap();p.r=olha(p,Q().p[rg.id]);}}
   else if(e.target.id==='selOk'){sel=null;}
   else if(e.target.id==='selCoxia'){snap();delete Q().p[it.id];sel=null;toast(it.nome+' saiu para a coxia.','Desfazer',()=>$('#desf').click());}
   else if(e.target.id==='selDel'){snap();C().itens=C().itens.filter(x=>x!==it);C().quadros.forEach(q=>delete q.p[it.id]);sel=null;toast(it.nome+' foi apagado da cena.','Desfazer',()=>$('#desf').click());}
@@ -888,6 +997,62 @@ $('#luzBtn').onclick=()=>{C().luz=!C().luz;rPalco();guarda();};
 $('#coxia').addEventListener('click',e=>{const b=e.target.closest('[data-entra]');if(!b)return;snap();Q().p[b.dataset.entra]={x:.5,y:.62,r:0,n:0};sel=b.dataset.entra;rPalco();guarda();});
 $('#addObjTipo').innerHTML=Object.keys(OBJ).map(k=>'<option value="'+k+'">'+OBJ[k]+'</option>').join('');
 function vaga(){const ps=Object.values(Q().p);let m=null,best=-1;[.3,.5,.7].forEach(y=>[.15,.32,.5,.68,.85].forEach(x=>{const d=ps.length?Math.min(...ps.map(p=>Math.hypot(p.x-x,(p.y-y)*.7))):1;if(d>best){best=d;m={x,y};}}));return m;}
+function instOpts(sel){return Object.keys(NAIPE).map(np=>'<optgroup label="'+NAIPE[np][0]+'">'+Object.keys(INST).filter(k=>INST[k][2]===np).map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+INST[k][0]+'</option>').join('')+'</optgroup>').join('');}
+$('#addInst').innerHTML=instOpts('vl1');
+$('#addEqTipo').innerHTML=Object.keys(EQ).map(k=>'<option value="'+k+'">'+EQ[k]+'</option>').join('');
+$('#formSel').innerHTML=Object.keys(FORM).map(k=>'<option value="'+k+'">'+FORM[k]+'</option>').join('');
+function musico(inst,o){const d=iD(inst);return Object.assign({id:uid(),k:'mus',inst,nome:d.n,padrao:d.n,cor:d.cor,cad:d.cad,est:d.est,mic:d.mic},o||{});}
+/* formações prontas: posições em fração do palco; quem tem regente olha para ele */
+function formacao(k){
+  const I=[],P={},ponha=(it,x,y,r)=>{I.push(it);P[it.id]={x,y,r:r||0,n:0};return it;};
+  const M=(inst,x,y,o)=>ponha(musico(inst,o),x,y);
+  const E=(tipo,x,y,o)=>ponha(Object.assign({id:uid(),k:'eq',tipo,nome:EQ[tipo]},o||{}),x,y);
+  const arco=(R,a)=>({x:.5+R*Math.cos(a*Math.PI/180)*.85,y:.92-R*Math.sin(a*Math.PI/180)});
+  const naArco=(inst,R,angs,o)=>angs.forEach(a=>{const q=arco(R,a);M(inst,q.x,q.y,o);});
+  let reg=null;
+  if(k==='cordas'){naArco('vl1',.3,[168,142]);naArco('vl2',.3,[116,90]);naArco('vla',.3,[64]);naArco('vc',.3,[38,12]);naArco('vl1',.56,[166,144]);naArco('vl2',.56,[123,101]);naArco('vla',.56,[79,57]);naArco('vc',.56,[36]);M('cb',.86,.3);M('cb',.95,.44);reg=M('reg',.5,.92);}
+  if(k==='quarteto'){M('vl1',.3,.62);M('vl2',.42,.44);M('vla',.58,.44);M('vc',.7,.62);}
+  if(k==='coro'){E('prat',.5,.36,{w:3,h:1.5});['sop','sop','sop','sop','con','con','con','con'].forEach((v,i)=>M(v,.22+i*.08,.48));['ten','ten','ten','ten','bai','bai','bai','bai'].forEach((v,i)=>M(v,.22+i*.08,.26));M('pno',.1,.7);reg=M('reg',.5,.86);}
+  if(k==='banda'){E('prat',.5,.2,{w:1.2,h:1.3});M('bat',.5,.26);M('bx',.27,.34);E('amp',.2,.12);M('gui',.73,.34);E('amp',.8,.12);M('tec',.15,.56);M('voz',.5,.66);E('monitor',.5,.86);M('bv',.76,.6);E('monitor',.76,.8);E('monitor',.27,.56);E('mesa',.5,1.16);E('tomada',.06,.1);E('tomada',.94,.1);}
+  if(k==='forro'){M('zab',.3,.5,{mic:1});M('sanf',.5,.46,{mic:1});M('tri',.7,.5,{mic:1});M('voz',.5,.62);['.3','.5','.7'].forEach(x=>E('monitor',+x,.8));}
+  if(k==='fdoce'){naArco('fd',.3,[165,140,115,90,65,40,15]);naArco('fd',.55,[160,138,116,94,72,50,28]);reg=M('reg',.5,.92);}
+  if(k==='misto'){E('prat',.5,.22,{w:3.3,h:1.6});['sop','sop','sop','con','con','con'].forEach((v,i)=>M(v,.26+i*.096,.33));['ten','ten','ten','bai','bai','bai'].forEach((v,i)=>M(v,.26+i*.096,.13));
+    M('vl1',.2,.8);M('vl1',.3,.8);M('vl2',.4,.8);M('vl2',.42,.56);M('vla',.32,.56);M('vc',.22,.56);M('cb',.11,.6);
+    M('fl',.6,.8);M('cl',.7,.8);M('sax',.8,.8);M('tpt',.62,.56);M('pno',.86,.6);reg=M('reg',.5,.93);}
+  if(k==='quarteto')I.forEach(it=>{P[it.id].r=olha(P[it.id],{x:.5,y:.58});});
+  if(reg){P[reg.id].r=180;I.forEach(it=>{if(it.k==='mus'&&it!==reg)P[it.id].r=olha(P[it.id],P[reg.id]);});}
+  /* numera quem se repete: Violino I 1, Violino I 2… */
+  const cont={},tot={};I.forEach(i=>{if(i.k==='mus')tot[i.inst]=(tot[i.inst]||0)+1;});
+  I.forEach(i=>{if(i.k!=='mus'||tot[i.inst]<2)return;cont[i.inst]=(cont[i.inst]||0)+1;i.nome=i.padrao=iD(i.inst).n+' '+cont[i.inst];});
+  return arruma({titulo:'Mapa de palco · '+FORM[k],modo:'musica',espaco:'italiano',luz:false,ling:null,itens:I,formacao:k,
+    quadros:[{n:'Formação',txt:'',fala:'',deixa:'',seg:180,p:P}],atual:0,rot:{inicio:'',conf:'',virada:'',fim:''},el:{}});
+}
+$('#formAplica').onclick=()=>{abreCena(formacao($('#formSel').value));toast('Formação montada no palco. Arraste para ajustar ao seu grupo.');};
+$('#modos').addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;const c=C();if(c.modo===b.dataset.modo)return;
+  if(b.dataset.modo==='musica'&&!c.itens.some(i=>i.k==='mus')){abreCena(formacao($('#formSel').value||'misto'));toast('Mapa de palco de grupo musical aberto. Troque a formação no painel.');return;}
+  snap();c.modo=b.dataset.modo;sel=null;rPalco();guarda();});
+$('#irMusica').addEventListener('click',e=>{e.preventDefault();if(C().modo!=='musica')abreCena(formacao('misto'));else location.hash='palco';});
+$('#addMus').onclick=()=>{const inst=$('#addInst').value,c=C(),it=musico(inst),n=c.itens.filter(i=>i.k==='mus'&&i.inst===inst).length;if(n){it.nome=it.padrao=iD(inst).n+' '+(n+1);}novo(it);const rg=c.itens.find(i=>i.k==='mus'&&i.inst==='reg'&&i!==it&&Q().p[i.id]);if(rg){Q().p[it.id].r=olha(Q().p[it.id],Q().p[rg.id]);rPalco();}};
+$('#addEq').onclick=()=>{const t=$('#addEqTipo').value;novo({id:uid(),k:'eq',tipo:t,nome:EQ[t]});};
+/* lista técnica da formação do quadro atual */
+function tecDados(qi){
+  const c=C(),q=c.quadros[qi==null?c.atual:qi],on=c.itens.filter(i=>q.p[i.id]),ms=on.filter(i=>i.k==='mus'),eq=t=>on.filter(i=>i.k==='eq'&&i.tipo===t).length;
+  const sem=ms.filter(m=>m.inst!=='reg');
+  const can=[];ms.forEach(m=>{const d=iD(m.inst);if(m.mic||d.di)can.push([m.nome||d.n,d.n,m.mic?d.cap:d.di]);});
+  const tom=eq('tomada'),preciso=sem.filter(m=>iD(m.inst).tom).length+eq('amp')+eq('mesa')+eq('monitor');
+  const coroSem=sem.filter(m=>iD(m.inst).np==='vozes'&&!m.mic).length;
+  return{N:[['Músicos',sem.length],['Cadeiras',sem.filter(m=>m.cad).length+eq('cadeira')],['Estantes',ms.filter(m=>m.est).length+eq('estante')],['Microfones',ms.filter(m=>m.mic).length+eq('micp')],['Retornos',eq('monitor')],['Praticáveis',eq('prat')],['Pontos de energia',Math.max(tom,preciso)]],can,coroSem,
+    naipes:Object.keys(NAIPE).map(np=>[NAIPE[np][0],sem.filter(m=>iD(m.inst).np===np).length]).filter(x=>x[1])};
+}
+function rTec(){
+  const T=tecDados();
+  $('#tec').innerHTML='<div class="tec-n">'+T.N.map(n=>'<div><b>'+n[1]+'</b><span>'+n[0]+'</span></div>').join('')+'</div>'+
+   (T.naipes.length?'<p class="mini" style="margin:0 0 8px">'+T.naipes.map(n=>esc(n[0])+': '+n[1]).join(' · ')+'</p>':'')+
+   (T.can.length?'<div class="tec-w"><table class="tec-t"><tr><th>Canal</th><th>Músico</th><th>Instrumento</th><th>Captação</th></tr>'+T.can.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table></div>':'<p class="mini">Sem microfones nem linhas: formação acústica.</p>')+
+   (T.coroSem?'<p class="mini">Coro sem microfone individual ('+T.coroSem+' vozes): se houver amplificação, use de dois a quatro condensadores suspensos à frente do coro.</p>':'');
+}
+function tecTexto(qi){const T=tecDados(qi);return 'LISTA TÉCNICA\n'+T.N.map(n=>n[0]+': '+n[1]).join('\n')+(T.naipes.length?'\nNaipes: '+T.naipes.map(n=>n[0]+' '+n[1]).join(', '):'')+(T.can.length?'\n\nCANAIS\n'+T.can.map((r,i)=>(i+1)+'. '+r[0]+' ('+r[1]+'): '+r[2]).join('\n'):'')+(T.coroSem?'\n\nCoro sem microfone individual: de dois a quatro condensadores suspensos à frente do coro.':'')+'\n';}
+$('#tecCopia').onclick=()=>copia(tecTexto(),$('#tecMsg'),$('#tec'));
 const novo=it=>{snap();C().itens.push(it);const v=vaga();Q().p[it.id]={x:v.x,y:v.y,r:0,n:0};sel=it.id;rPalco();guarda();};
 svg.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.tk'))e.preventDefault();},{passive:false});
 document.addEventListener('keydown',e=>{
@@ -957,6 +1122,7 @@ function rDur(){
   $('#durM').textContent=t>lim?'Passou de '+mins(lim)+': corte um quadro ou acelere.':'Referência: até '+mins(lim)+(lim===120?' (desafio da cena).':' para uma cena curta de sala.');
 }
 function ficha(){
+  if(C().modo==='musica')return fichaMus();
   const c=C(),L=c.ling!=null?LING[c.ling]:null;
   const at=c.itens.filter(i=>i.k==='ator');
   let t=(c.titulo||'Cena sem título').toUpperCase()+'\n\nEspaço: '+ESP[c.espaco]+(L?'\nLinguagem: '+L.n+' — '+L.d:'')+(c.desafio?'\nDesafio: '+c.desafio:'')+'\nDuração estimada: '+mins(c.quadros.reduce((s,q)=>s+(+q.seg||0),0))+'\n\nPERSONAGENS\n';
@@ -966,6 +1132,14 @@ function ficha(){
   c.quadros.forEach((q,i)=>{const em=at.filter(it=>q.p[it.id]).map(it=>it.nome+(q.p[it.id].n?' ('+NIV[q.p[it.id].n]+')':'')).join(', ');t+=(i+1)+'. '+(q.n||'Quadro')+' ('+(q.seg||30)+' s): '+(q.txt||'—')+(q.fala?'\n   Fala/rubrica: '+q.fala:'')+(q.deixa?'\n   Deixa: '+q.deixa:'')+'\n   Em cena: '+(em||'ninguém')+'\n';});
   const els=ELEM.filter(e=>c.el[e[0]]);if(els.length){t+='\nELEMENTOS DA ENCENAÇÃO\n';els.forEach(e=>{t+=e[1]+': '+c.el[e[0]]+'\n';});}
   return t;
+}
+function musTxt(m){const d=iD(m.inst);return (m.nome||d.n)+(m.nome&&m.nome!==d.n&&m.nome!==m.padrao?' ('+d.n+')':'')+': '+[m.cad?'sentado':'em pé',m.est?'com estante':'',m.mic?'com microfone':''].filter(Boolean).join(', ');}
+function fichaMus(){
+  const c=C(),ms=c.itens.filter(i=>i.k==='mus');
+  let t=(c.titulo||'Mapa de palco').toUpperCase()+'\n\nEspaço: '+ESP[c.espaco]+'\nRepertório: '+c.quadros.length+(c.quadros.length>1?' formações':' formação')+'\n\nMÚSICOS\n';
+  ms.forEach(m=>{t+='- '+musTxt(m)+'\n';});
+  t+='\nFORMAÇÕES\n';c.quadros.forEach((q,i)=>{t+=(i+1)+'. '+(q.n||'Formação')+(q.txt?': '+q.txt:'')+(q.fala?'\n   Entradas e saídas: '+q.fala:'')+(q.deixa?'\n   Deixa: '+q.deixa:'')+'\n';});
+  return t+'\n'+tecTexto(0);
 }
 function rFicha(){$('#ficha').textContent=ficha();}
 $('#roteiro').addEventListener('input',e=>{
@@ -1038,7 +1212,7 @@ $('#grupos').addEventListener('input',e=>{const n=e.target.dataset.gn;if(n==null
 const lerCenas=()=>ls.get('marcacao.cenas.v1')||[];
 function rCenas(){
   const L=lerCenas();
-  $('#listaCenas').innerHTML=L.length?L.map((c,i)=>'<div class="grupo"><h4>'+esc(c.cena.titulo||'Sem título')+'</h4><p class="mini">'+esc(c.quando)+' · '+c.cena.quadros.length+' quadros · '+c.cena.itens.filter(x=>x.k==='ator').length+' atores</p><div class="linha"><button class="btn peq pri" type="button" data-abre="'+i+'">Abrir</button><button class="btn peq" type="button" data-apaga="'+i+'">Apagar</button></div></div>').join(''):'<p class="mini">Nenhuma cena guardada ainda. A cena aberta agora é «'+esc(C().titulo||'sem título')+'».</p>';
+  $('#listaCenas').innerHTML=L.length?L.map((c,i)=>'<div class="grupo"><h4>'+esc(c.cena.titulo||'Sem título')+'</h4><p class="mini">'+esc(c.quando)+' · '+c.cena.quadros.length+(c.cena.modo==='musica'?' formações · '+c.cena.itens.filter(x=>x.k==='mus').length+' músicos':' quadros · '+c.cena.itens.filter(x=>x.k==='ator').length+' atores')+'</p><div class="linha"><button class="btn peq pri" type="button" data-abre="'+i+'">Abrir</button><button class="btn peq" type="button" data-apaga="'+i+'">Apagar</button></div></div>').join(''):'<p class="mini">Nenhuma cena guardada ainda. A cena aberta agora é «'+esc(C().titulo||'sem título')+'».</p>';
 }
 $('#salvar').onclick=()=>{const L=lerCenas(),d=new Date();L.unshift({quando:d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),cena:clone(C())});ls.set('marcacao.cenas.v1',L.slice(0,60));$('#salvo').textContent='Guardada.';rCenas();};
 $('#nova').onclick=()=>{const c=cenaDe(S.c,S.ano);c.titulo='Cena nova';abreCena(c);};
@@ -1051,7 +1225,7 @@ $('#codCopia').onclick=()=>{const t=codifica(C());$('#codTxt').value=t;copia(t,$
 $('#codAbre').onclick=()=>{
   const t=$('#codTxt').value.trim();
   try{if(!t.startsWith('MARCACAO1:'))throw 0;const c=JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))));if(!c||!Array.isArray(c.quadros)||!Array.isArray(c.itens)||!c.quadros.length)throw 0;
-    c.itens=c.itens.filter(i=>i&&i.id&&['ator','obj','luz'].includes(i.k));c.itens.forEach(i=>{i.nome=String(i.nome||'');if(i.k==='ator'&&!/^#[0-9a-f]{6}$/i.test(i.cor))i.cor=COR[0];if(i.k==='obj'&&!OBJ[i.tipo])i.tipo='caixa';});
+    c.itens=c.itens.filter(i=>i&&i.id&&['ator','obj','luz','mus','eq'].includes(i.k)&&(i.k!=='mus'||INST[i.inst])&&(i.k!=='eq'||EQ[i.tipo]));c.modo=c.modo==='musica'?'musica':'teatro';c.itens.forEach(i=>{if(i.k==='eq'){i.w=Math.max(.5,Math.min(4,+i.w||1));i.h=Math.max(.5,Math.min(4,+i.h||1));}});c.itens.forEach(i=>{i.nome=String(i.nome||'');if(i.k==='ator'&&!/^#[0-9a-f]{6}$/i.test(i.cor))i.cor=COR[0];if(i.k==='obj'&&!OBJ[i.tipo])i.tipo='caixa';});
     if(!ESP[c.espaco])c.espaco='italiano';if(c.ling!=null&&!LING[c.ling])c.ling=null;
     c.quadros.forEach(q=>{q.p=q.p||{};Object.values(q.p).forEach(p=>{p.x=+p.x||0;p.y=+p.y||0;p.r=+p.r||0;p.n=Math.max(0,Math.min(3,+p.n||0));});});
     c.atual=0;$('#codMsg').textContent='Cena aberta.';abreCena(c);}
@@ -1065,6 +1239,7 @@ const ou=(v,txt)=>v?esc(v):'<span class="vazio">'+(txt||'a preencher')+'</span>'
 const br=v=>esc(v).replace(/\n/g,'<br>');
 function plantaDoc(i){const k=K,s=sel;K=1;sel=null;const r=planta(null,i,'d'+i);K=k;sel=s;return r;}
 function docHTML(){
+  if(C().modo==='musica')return docHTMLMus();
   const c=C(),d=c.doc,L=c.ling!=null?LING[c.ling]:null,at=c.itens.filter(i=>i.k==='ator');
   let h='<p class="sobre">Projeto de cena · Marcação</p><h1>'+esc(c.titulo||'Cena sem título')+'</h1>';
   h+='<div class="meta"><span><b>Grupo</b>'+(d.grupo?br(d.grupo):ou(''))+'</span><span><b>Turma</b>'+ou(d.turma)+'</span><span><b>Data</b>'+ou(d.data)+'</span><span><b>Professor ou professora</b>'+ou(d.prof)+'</span></div>';
@@ -1078,6 +1253,16 @@ function docHTML(){
   h+='<h2>Reflexão do grupo</h2><table><tr><th>O que queríamos mostrar</th><td>'+(d.queria?br(d.queria):ou(''))+'</td></tr><tr><th>O que descobrimos fazendo</th><td>'+(d.descob?br(d.descob):ou(''))+'</td></tr><tr><th>O que mudaríamos</th><td>'+(d.muda?br(d.muda):ou(''))+'</td></tr></table>';
   h+='<p class="fim">Documento gerado no Marcação, app de criação de cenas curtas para aulas de Teatro no Ensino Médio.</p>';
   return h;
+}
+function docHTMLMus(){
+  const c=C(),d=c.doc,ms=c.itens.filter(i=>i.k==='mus'),T=tecDados(0);
+  let h='<p class="sobre">Mapa de palco · Marcação</p><h1>'+esc(c.titulo||'Mapa de palco')+'</h1>';
+  h+='<div class="meta"><span><b>Grupo</b>'+(d.grupo?br(d.grupo):ou(''))+'</span><span><b>Turma</b>'+ou(d.turma)+'</span><span><b>Data</b>'+ou(d.data)+'</span><span><b>Professor ou professora</b>'+ou(d.prof)+'</span></div>';
+  h+='<h2>Músicos</h2>'+(ms.length?'<table><tr><th>Músico</th><th>Instrumento · posição</th></tr>'+ms.map(m=>{const x=iD(m.inst);return '<tr><td><b>'+esc(m.nome||x.n)+'</b></td><td>'+esc(x.n+' ('+NAIPE[x.np][0].toLowerCase()+') · '+[m.cad?'sentado':'em pé',m.est?'com estante':'',m.mic?'com microfone':''].filter(Boolean).join(', '))+'</td></tr>';}).join('')+'</table>':'<p class="vazio">Sem músicos.</p>');
+  h+='<h2>Mapa de palco</h2>'+c.quadros.map((q,i)=>'<div class="qd"><h3>'+(i+1)+'. '+esc(q.n||'Formação')+'</h3><svg viewBox="0 0 1000 680" role="img" aria-label="Mapa de palco '+(i+1)+'">'+plantaDoc(i)+'</svg>'+(q.txt?'<p><b>Observações:</b> '+esc(q.txt)+'</p>':'')+(q.fala?'<p><b>Entradas e saídas:</b> '+esc(q.fala)+'</p>':'')+(q.deixa?'<p><b>Deixa:</b> '+esc(q.deixa)+'</p>':'')+'</div>').join('');
+  h+='<h2>Lista técnica</h2><table>'+T.N.map(n=>'<tr><th>'+n[0]+'</th><td>'+n[1]+'</td></tr>').join('')+'</table>'+(T.can.length?'<h3>Canais de som</h3><table><tr><th>Canal</th><th>Músico · instrumento · captação</th></tr>'+T.can.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r[0]+' · '+r[1]+' · '+r[2])+'</td></tr>').join('')+'</table>':'')+(T.coroSem?'<p>Coro sem microfone individual: de dois a quatro condensadores suspensos à frente do coro.</p>':'');
+  h+='<h2>Reflexão do grupo</h2><table><tr><th>O que queríamos mostrar</th><td>'+(d.queria?br(d.queria):ou(''))+'</td></tr><tr><th>O que descobrimos fazendo</th><td>'+(d.descob?br(d.descob):ou(''))+'</td></tr><tr><th>O que mudaríamos</th><td>'+(d.muda?br(d.muda):ou(''))+'</td></tr></table>';
+  return h+'<p class="fim">Documento gerado no Marcação, mapa de palco para grupos musicais.</p>';
 }
 function docTexto(){const d=C().doc;return 'Grupo: '+(d.grupo||'').replace(/\n/g,', ')+'\nTurma: '+(d.turma||'')+'\nData: '+(d.data||'')+'\nProfessor(a): '+(d.prof||'')+'\n\n'+ficha()+'\nREFLEXÃO DO GRUPO\nO que queríamos mostrar: '+(d.queria||'')+'\nO que descobrimos fazendo: '+(d.descob||'')+'\nO que mudaríamos: '+(d.muda||'')+'\n';}
 let docT=0;
@@ -1099,8 +1284,19 @@ async function montaDocx(){
   const tit=(txt,n)=>new X.Paragraph({heading:n===1?X.HeadingLevel.HEADING_1:X.HeadingLevel.HEADING_2,spacing:{before:n===1?0:320,after:140},children:[new X.TextRun({text:txt,bold:true,size:n===1?44:30,color:n===1?'1D1416':'6E1230'})]});
   const cel=(txt,b,w)=>new X.TableCell({width:{size:w,type:X.WidthType.PERCENTAGE},shading:b?{fill:'F7F1EE'}:undefined,margins:{top:80,bottom:80,left:120,right:120},children:String(txt||'—').split('\n').map(l=>new X.Paragraph({children:[new X.TextRun({text:l,bold:b})]}))});
   const tab=rows=>new X.Table({width:{size:100,type:X.WidthType.PERCENTAGE},rows:rows.map(r=>new X.TableRow({children:[cel(r[0],true,30),cel(r[1],false,70)]}))});
-  ch.push(par('Projeto de cena · Marcação',{s:20,cor:'6D5A5F'}),tit(c.titulo||'Cena sem título',1));
+  ch.push(par((c.modo==='musica'?'Mapa de palco':'Projeto de cena')+' · Marcação',{s:20,cor:'6D5A5F'}),tit(c.titulo||'Cena sem título',1));
   ch.push(tab([['Grupo',d.grupo],['Turma',d.turma],['Data',d.data],['Professor ou professora',d.prof]]));
+  if(c.modo==='musica'){
+    const ms=c.itens.filter(i=>i.k==='mus'),T=tecDados(0);
+    ch.push(tit('Músicos'),ms.length?tab(ms.map(m=>{const x=iD(m.inst);return [m.nome||x.n,x.n+' ('+NAIPE[x.np][0].toLowerCase()+') · '+[m.cad?'sentado':'em pé',m.est?'com estante':'',m.mic?'com microfone':''].filter(Boolean).join(', ')];})):par('Sem músicos.'));
+    ch.push(tit('Mapa de palco'));
+    for(let i=0;i<c.quadros.length;i++){const q=c.quadros[i];ch.push(par((i+1)+'. '+(q.n||'Formação'),{b:true,s:26,p:{spacing:{before:240,after:80},keepNext:true}}));
+      try{const png=await svgPng(plantaDoc(i));ch.push(new X.Paragraph({keepNext:true,children:[new X.ImageRun({data:png,transformation:{width:560,height:381}})]}));}catch(e){}
+      if(q.txt)ch.push(par('Observações: '+q.txt));if(q.fala)ch.push(par('Entradas e saídas: '+q.fala));if(q.deixa)ch.push(par('Deixa: '+q.deixa));}
+    ch.push(tit('Lista técnica'),tab(T.N.map(n=>[n[0],String(n[1])])));
+    if(T.can.length)ch.push(par('Canais de som',{b:true,p:{spacing:{before:200,after:80}}}),tab(T.can.map((r,i)=>['Canal '+(i+1),r[0]+' · '+r[1]+' · '+r[2]])));
+    if(T.coroSem)ch.push(par('Coro sem microfone individual: de dois a quatro condensadores suspensos à frente do coro.'));
+  }else{
   if(c.origem){const V=ANO[c.ano||3];ch.push(tit('A ideia'),par(frase(c.origem,c.ano||3),{i:true}),tab(CARTAS.filter(x=>V.includes(x.k)).map(x=>[x.t,fichaTxt(x.k,c.origem[x.k])])));}
   const enc=[['Espaço e plateia',ESP[c.espaco]]];if(L&&!c.origem)enc.push(['Linguagem',L.n+': '+L.d+' Referência: '+L.r+'.']);if(c.desafio&&!c.origem)enc.push(['Desafio',cap(c.desafio)]);enc.push(['Duração estimada',mins(c.quadros.reduce((s,q)=>s+(+q.seg||0),0))]);
   ch.push(tit('Encenação'),tab(enc));
@@ -1112,12 +1308,13 @@ async function montaDocx(){
     try{const png=await svgPng(plantaDoc(i));ch.push(new X.Paragraph({keepNext:true,children:[new X.ImageRun({data:png,transformation:{width:560,height:381}})]}));}catch(e){}
     ch.push(par('Ação: '+(q.txt||'—')));if(q.fala)ch.push(par('Fala ou rubrica: '+q.fala));if(q.deixa)ch.push(par('Deixa: '+q.deixa));ch.push(par('Em cena: '+(em||'ninguém')));}
   ch.push(tit('Elementos da encenação'),tab(ELEM.map(e=>[e[1],c.el[e[0]]])));
+  }
   ch.push(tit('Reflexão do grupo'),tab([['O que queríamos mostrar',d.queria],['O que descobrimos fazendo',d.descob],['O que mudaríamos',d.muda]]));
   ch.push(par('Documento gerado no Marcação, app de criação de cenas curtas para aulas de Teatro no Ensino Médio.',{s:18,cor:'6D5A5F',p:{spacing:{before:360}}}));
   const doc=new X.Document({creator:'Marcação',title:c.titulo||'Cena',styles:{default:{document:{run:{font:'Arial',size:22}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},children:ch}]});
   return X.Packer.toBlob(doc);
 }
-const nomeArq=()=>('Cena - '+(C().titulo||'sem titulo')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,80)+'.docx';
+const nomeArq=()=>((C().modo==='musica'?(/^Mapa de palco/.test(C().titulo||'')?'':'Mapa de palco - '):'Cena - ')+(C().titulo||'sem titulo')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,80)+'.docx';
 $('#docxBtn').onclick=async()=>{
   const m=$('#docMsg'),b=$('#docxBtn');b.disabled=true;m.textContent='Montando o documento…';
   try{
